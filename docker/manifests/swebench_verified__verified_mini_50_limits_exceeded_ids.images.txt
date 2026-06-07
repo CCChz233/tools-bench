@@ -1,0 +1,15 @@
+docker.io/swebench/sweb.eval.x86_64.django_1776_django-12708:latest
+docker.io/swebench/sweb.eval.x86_64.django_1776_django-12774:latest
+docker.io/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-10435:latest
+docker.io/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-10673:latest
+docker.io/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-11510:latest
+docker.io/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-7590:latest
+docker.io/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-7757:latest
+docker.io/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-7985:latest
+docker.io/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8035:latest
+docker.io/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8056:latest
+docker.io/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8265:latest
+docker.io/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8548:latest
+docker.io/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8638:latest
+docker.io/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-9230:latest
+docker.io/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-9461:latest

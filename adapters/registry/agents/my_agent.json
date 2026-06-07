@@ -1,0 +1,15 @@
+{
+  "id": "my_agent",
+  "name": "my-agent",
+  "kind": "local",
+  "home": "agents/my_agent",
+  "source_path": "agents/my_agent/src",
+  "adapters_path": "adapters/my_agent",
+  "supported_benchmarks": ["swebench_verified", "multi_swe_mini"],
+  "default_model": "openai/DeepSeek-V4-Flash",
+  "env_file": "adapters/my_agent/config/.env",
+  "prediction_converters": {
+    "swebench_verified": "adapters/my_agent/swebench_verified/normalize_predictions.py",
+    "multi_swe_mini": "adapters/my_agent/multi_swe_mini/normalize_predictions.py"
+  }
+}

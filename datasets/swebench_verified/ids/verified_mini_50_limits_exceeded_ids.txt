@@ -1,0 +1,15 @@
+django__django-12708
+django__django-12774
+sphinx-doc__sphinx-10435
+sphinx-doc__sphinx-10673
+sphinx-doc__sphinx-11510
+sphinx-doc__sphinx-7590
+sphinx-doc__sphinx-7757
+sphinx-doc__sphinx-7985
+sphinx-doc__sphinx-8035
+sphinx-doc__sphinx-8056
+sphinx-doc__sphinx-8265
+sphinx-doc__sphinx-8548
+sphinx-doc__sphinx-8638
+sphinx-doc__sphinx-9230
+sphinx-doc__sphinx-9461

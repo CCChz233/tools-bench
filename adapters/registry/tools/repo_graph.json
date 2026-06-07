@@ -1,0 +1,18 @@
+{
+  "id": "repo_graph",
+  "name": "RepoGraph",
+  "kind": "third_party_cli_tool",
+  "upstream": "https://github.com/ozyyshr/RepoGraph.git",
+  "source_path": "tools/repo_graph/source",
+  "adapters_path": "adapters/tools/repo_graph",
+  "cli_name": "repograph",
+  "host_entrypoint": "adapters/tools/repo_graph/bin/repograph",
+  "supported_benchmarks": ["swebench_verified"],
+  "modes": ["available_cli"],
+  "runtime_commands": [
+    "repograph search <term>",
+    "repograph search <term> --format json",
+    "search_repo <term>"
+  ],
+  "description": "Repository definition/reference search CLI exposed to mini-SWE-agent in available_cli mode."
+}

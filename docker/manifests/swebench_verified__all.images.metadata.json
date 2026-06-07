@@ -1,0 +1,8 @@
+{
+  "benchmark": "swebench_verified",
+  "dataset": "datasets/verified_full/test.jsonl",
+  "id_list": null,
+  "image_list": "docker_cache/manifests/swebench_verified__all.images.txt",
+  "image_count": 500,
+  "generated_at": "2026-06-05T02:55:23.493224+00:00"
+}

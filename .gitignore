@@ -1,0 +1,52 @@
+.DS_Store
+*.log
+*.tmp
+*.swp
+*~
+*.traj
+*.traj.json
+all_preds.jsonl
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+.env
+*.env
+!.env.example
+!*/*.env.example
+!*/*/*.env.example
+!*/*/*/*.env.example
+keys.cfg
+
+# Benchmark data and local caches. Keep ID lists and small metadata in git.
+datasets/cache/
+datasets/**/full/
+datasets/**/raw/
+datasets/**/subsets/
+datasets/**/tasks/
+datasets/**/patches/
+hf_cache/
+
+# Experiment and evaluation outputs are run artifacts.
+experiments/
+evals/
+
+# Docker image pull logs are local state; manifests stay tracked.
+docker/pulls/
+
+# Upstream demo outputs and trajectories are not needed for this benchmark repo.
+tools/loc_agent/source/evaluation/loc_output/
+tools/repo_graph/source/SWE-agent/trajectories/
+tools/repo_graph/source/SWE-agent/inspector/trajectories/
+tools/repo_graph/source/SWE-agent/tests/test_data/trajectories/
+
+# Scratch space.
+playground/
+
+# Nested upstream clone metadata should not become part of this repository.
+**/.git/

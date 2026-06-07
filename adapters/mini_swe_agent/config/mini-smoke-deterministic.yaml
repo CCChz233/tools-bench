@@ -1,0 +1,17 @@
+model:
+  model_class: deterministic
+  model_name: deterministic
+  outputs:
+    - role: assistant
+      content: |
+        THOUGHT: Smoke test the SWE-bench single-instance pipeline by submitting an empty patch.
+      extra:
+        cost: 0.0
+        actions:
+          - command: "touch patch.txt && echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && cat patch.txt"
+
+agent:
+  step_limit: 1
+  cost_limit: 0.1
+  mode: yolo
+  confirm_exit: false

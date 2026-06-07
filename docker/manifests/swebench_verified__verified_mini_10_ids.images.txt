@@ -1,0 +1,10 @@
+docker.io/swebench/sweb.eval.x86_64.django_1776_django-11790:latest
+docker.io/swebench/sweb.eval.x86_64.django_1776_django-11815:latest
+docker.io/swebench/sweb.eval.x86_64.django_1776_django-11848:latest
+docker.io/swebench/sweb.eval.x86_64.django_1776_django-11880:latest
+docker.io/swebench/sweb.eval.x86_64.django_1776_django-11885:latest
+docker.io/swebench/sweb.eval.x86_64.django_1776_django-11951:latest
+docker.io/swebench/sweb.eval.x86_64.django_1776_django-11964:latest
+docker.io/swebench/sweb.eval.x86_64.django_1776_django-11999:latest
+docker.io/swebench/sweb.eval.x86_64.django_1776_django-12039:latest
+docker.io/swebench/sweb.eval.x86_64.django_1776_django-12050:latest

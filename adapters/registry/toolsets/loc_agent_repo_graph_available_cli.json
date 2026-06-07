@@ -1,0 +1,8 @@
+{
+  "id": "loc_agent_repo_graph_available_cli",
+  "mode": "available_cli",
+  "tools": ["loc_agent", "repo_graph"],
+  "runner_agent": "mini_swe_agent",
+  "supported_benchmarks": ["swebench_verified"],
+  "description": "Expose LocAgent localization hints and RepoGraph repository search as optional CLIs inside the mini-SWE-agent runtime container."
+}

@@ -1,0 +1,5 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+export BENCH_HOME="${BENCH_HOME:-$HOME/bench}"
+exec python "$BENCH_HOME/adapters/tools/repo_graph/cli/repo_graph_cli.py" "$@"

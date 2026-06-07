@@ -1,0 +1,25 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+export BENCH_HOME="${BENCH_HOME:-$HOME/bench}"
+export HF_HOME="${HF_HOME:-$BENCH_HOME/datasets/cache/hf}"
+export HF_DATASETS_CACHE="${HF_DATASETS_CACHE:-$HF_HOME/datasets}"
+export HUGGINGFACE_HUB_CACHE="${HUGGINGFACE_HUB_CACHE:-$HF_HOME/hub}"
+export MPLCONFIGDIR="${MPLCONFIGDIR:-$BENCH_HOME/datasets/cache/matplotlib}"
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
+export TOKENIZERS_PARALLELISM="${TOKENIZERS_PARALLELISM:-false}"
+
+ADAPTER_HOME="$BENCH_HOME/adapters/tools/loc_agent"
+LOCAL_ENV="$ADAPTER_HOME/config/.env"
+FALLBACK_ENV="$BENCH_HOME/adapters/mini_swe_agent/config/.env"
+if [[ -f "$LOCAL_ENV" ]]; then
+  source "$LOCAL_ENV"
+elif [[ -f "$FALLBACK_ENV" ]]; then
+  source "$FALLBACK_ENV"
+fi
+
+CONDA_ENV="${LOCAGENT_CONDA_ENV:-locagent}"
+mkdir -p "$MPLCONFIGDIR"
+
+exec conda run --no-capture-output -n "$CONDA_ENV" \
+  python "$ADAPTER_HOME/cli/locagent_cli.py" "$@"

@@ -1,0 +1,8 @@
+{
+  "id": "repo_graph_available_cli",
+  "mode": "available_cli",
+  "tools": ["repo_graph"],
+  "runner_agent": "mini_swe_agent",
+  "supported_benchmarks": ["swebench_verified"],
+  "description": "Expose RepoGraph repository search as an optional CLI inside the mini-SWE-agent runtime container."
+}

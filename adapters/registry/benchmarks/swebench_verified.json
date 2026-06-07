@@ -1,0 +1,29 @@
+{
+  "id": "swebench_verified",
+  "name": "SWE-bench Verified",
+  "dataset": {
+    "source": "SWE-bench/SWE-bench_Verified",
+    "split": "test",
+    "local_path": "datasets/swebench_verified/full/test.jsonl",
+    "row_count": 500,
+    "id_field": "instance_id"
+  },
+  "prediction_format": {
+    "type": "swebench",
+    "required_fields": ["instance_id", "model_name_or_path", "model_patch"]
+  },
+  "harness": {
+    "type": "swebench",
+    "tool": "swebench-harness",
+    "status": "not_configured"
+  },
+  "id_lists": {
+    "all": "datasets/swebench_verified/ids/verified_test_ids.txt",
+    "first_10": "datasets/swebench_verified/ids/verified_test_10_ids.txt",
+    "first_50": "datasets/swebench_verified/ids/verified_test_50_ids.txt",
+    "mini_50": "datasets/swebench_verified/ids/verified_mini_50_ids.txt",
+    "mini_50_submitted": "datasets/swebench_verified/ids/verified_mini_50_submitted_ids.txt",
+    "mini_50_limits_exceeded": "datasets/swebench_verified/ids/verified_mini_50_limits_exceeded_ids.txt",
+    "mini_50_docker_pull_failed": "datasets/swebench_verified/ids/verified_mini_50_docker_pull_failed_ids.txt"
+  }
+}

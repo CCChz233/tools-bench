@@ -1,0 +1,137 @@
+{
+  "generated_at": "2026-06-05T02:55:24.780646+00:00",
+  "bench_home": "/Users/chz/bench",
+  "datasets": {
+    "swebench_verified": {
+      "path": "datasets/verified_full/test.jsonl",
+      "rows": 500,
+      "bytes": 8110423
+    },
+    "multi_swe_mini": {
+      "path": "datasets/multi_swe_bench_mini/full/train.jsonl",
+      "rows": 400,
+      "bytes": 315067581
+    }
+  },
+  "hf_cache": {
+    "verified": true,
+    "multi_swe_mini": true
+  },
+  "generated_image_lists": [
+    {
+      "benchmark": "swebench_verified",
+      "id_list": "datasets/ids/verified_mini_10_ids.txt",
+      "image_list": "docker_cache/manifests/swebench_verified__verified_mini_10_ids.images.txt",
+      "image_count": 10
+    },
+    {
+      "benchmark": "swebench_verified",
+      "id_list": "datasets/ids/verified_mini_50_docker_pull_failed_ids.txt",
+      "image_list": "docker_cache/manifests/swebench_verified__verified_mini_50_docker_pull_failed_ids.images.txt",
+      "image_count": 10
+    },
+    {
+      "benchmark": "swebench_verified",
+      "id_list": "datasets/ids/verified_mini_50_ids.txt",
+      "image_list": "docker_cache/manifests/swebench_verified__verified_mini_50_ids.images.txt",
+      "image_count": 50
+    },
+    {
+      "benchmark": "swebench_verified",
+      "id_list": "datasets/ids/verified_mini_50_limits_exceeded_ids.txt",
+      "image_list": "docker_cache/manifests/swebench_verified__verified_mini_50_limits_exceeded_ids.images.txt",
+      "image_count": 15
+    },
+    {
+      "benchmark": "swebench_verified",
+      "id_list": "datasets/ids/verified_mini_50_remaining_ids.txt",
+      "image_list": "docker_cache/manifests/swebench_verified__verified_mini_50_remaining_ids.images.txt",
+      "image_count": 25
+    },
+    {
+      "benchmark": "swebench_verified",
+      "id_list": "datasets/ids/verified_mini_50_submitted_ids.txt",
+      "image_list": "docker_cache/manifests/swebench_verified__verified_mini_50_submitted_ids.images.txt",
+      "image_count": 25
+    },
+    {
+      "benchmark": "swebench_verified",
+      "id_list": "datasets/ids/verified_test_10_ids.txt",
+      "image_list": "docker_cache/manifests/swebench_verified__verified_test_10_ids.images.txt",
+      "image_count": 10
+    },
+    {
+      "benchmark": "swebench_verified",
+      "id_list": "datasets/ids/verified_test_50_ids.txt",
+      "image_list": "docker_cache/manifests/swebench_verified__verified_test_50_ids.images.txt",
+      "image_count": 50
+    },
+    {
+      "benchmark": "swebench_verified",
+      "id_list": "datasets/ids/verified_test_ids.txt",
+      "image_list": "docker_cache/manifests/swebench_verified__verified_test_ids.images.txt",
+      "image_count": 500
+    },
+    {
+      "benchmark": "multi_swe_mini",
+      "id_list": "datasets/ids/multi_swe_mini_all_ids.txt",
+      "image_list": "docker_cache/manifests/multi_swe_mini__multi_swe_mini_all_ids.images.txt",
+      "image_count": 400
+    },
+    {
+      "benchmark": "multi_swe_mini",
+      "id_list": "datasets/ids/multi_swe_mini_c_ids.txt",
+      "image_list": "docker_cache/manifests/multi_swe_mini__multi_swe_mini_c_ids.images.txt",
+      "image_count": 50
+    },
+    {
+      "benchmark": "multi_swe_mini",
+      "id_list": "datasets/ids/multi_swe_mini_cpp_ids.txt",
+      "image_list": "docker_cache/manifests/multi_swe_mini__multi_swe_mini_cpp_ids.images.txt",
+      "image_count": 50
+    },
+    {
+      "benchmark": "multi_swe_mini",
+      "id_list": "datasets/ids/multi_swe_mini_go_ids.txt",
+      "image_list": "docker_cache/manifests/multi_swe_mini__multi_swe_mini_go_ids.images.txt",
+      "image_count": 50
+    },
+    {
+      "benchmark": "multi_swe_mini",
+      "id_list": "datasets/ids/multi_swe_mini_java_ids.txt",
+      "image_list": "docker_cache/manifests/multi_swe_mini__multi_swe_mini_java_ids.images.txt",
+      "image_count": 50
+    },
+    {
+      "benchmark": "multi_swe_mini",
+      "id_list": "datasets/ids/multi_swe_mini_javascript_ids.txt",
+      "image_list": "docker_cache/manifests/multi_swe_mini__multi_swe_mini_javascript_ids.images.txt",
+      "image_count": 50
+    },
+    {
+      "benchmark": "multi_swe_mini",
+      "id_list": "datasets/ids/multi_swe_mini_python_ids.txt",
+      "image_list": "docker_cache/manifests/multi_swe_mini__multi_swe_mini_python_ids.images.txt",
+      "image_count": 50
+    },
+    {
+      "benchmark": "multi_swe_mini",
+      "id_list": "datasets/ids/multi_swe_mini_rust_ids.txt",
+      "image_list": "docker_cache/manifests/multi_swe_mini__multi_swe_mini_rust_ids.images.txt",
+      "image_count": 50
+    },
+    {
+      "benchmark": "multi_swe_mini",
+      "id_list": "datasets/ids/multi_swe_mini_smoke_1_ids.txt",
+      "image_list": "docker_cache/manifests/multi_swe_mini__multi_swe_mini_smoke_1_ids.images.txt",
+      "image_count": 1
+    },
+    {
+      "benchmark": "multi_swe_mini",
+      "id_list": "datasets/ids/multi_swe_mini_typescript_ids.txt",
+      "image_list": "docker_cache/manifests/multi_swe_mini__multi_swe_mini_typescript_ids.images.txt",
+      "image_count": 50
+    }
+  ],
+  "checksum_file": "docker_cache/manifests/portable-data.sha256"
+}

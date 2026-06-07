@@ -1,0 +1,19 @@
+{
+  "id": "loc_agent",
+  "name": "LocAgent",
+  "kind": "third_party_cli_tool",
+  "source_path": "tools/loc_agent/source",
+  "adapters_path": "adapters/tools/loc_agent",
+  "cli_name": "locagent",
+  "host_entrypoint": "adapters/tools/loc_agent/bin/locagent",
+  "supported_benchmarks": ["swebench_verified"],
+  "modes": ["available_cli"],
+  "default_model": "openai/DeepSeek-V4-Flash",
+  "env_file": "adapters/tools/loc_agent/config/.env",
+  "cache_dir": "experiments/loc_agent_cache",
+  "runtime_commands": [
+    "locagent locate --format markdown",
+    "locagent locate --format json"
+  ],
+  "description": "Localization hint CLI for SWE-bench instances."
+}
