@@ -11,7 +11,7 @@ CONSOLE_LOG="$LOG_DIR/console.log"
 
 if [[ ! -f "$DATASET" ]]; then
   echo "missing dataset: $DATASET" >&2
-  echo "run: $BENCH_HOME/adapters/mini_swe_agent/bin/prepare-multi-swe-mini.sh" >&2
+  echo "run: $BENCH_HOME/adapters/mini_swe_agent/bin/multi_swe/prepare-multi-swe-mini.sh" >&2
   exit 1
 fi
 

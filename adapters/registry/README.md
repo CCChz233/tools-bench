@@ -27,18 +27,27 @@ The current mini-SWE tool integration mode is `available_cli`: the runtime conta
 
 ## Experiment Specs
 
-Runtime experiment specs are created under:
+Runtime experiment specs are written when a run starts:
 
 ```text
-$BENCH_HOME/experiments/active/<run_id>/experiment.json
+$BENCH_HOME/experiments/<benchmark>/<agent>/<model_slug>/<run_id>/experiment.json
 ```
 
-Create specs with:
+Run SWE-bench Verified with a profile:
 
 ```zsh
-$BENCH_HOME/adapters/mini_swe_agent/bin/benchctl.py create \
-  --agent my_agent \
-  --benchmark multi_swe_mini \
-  --id-list python \
-  --model openai/DeepSeek-V4-Flash
+python $BENCH_HOME/adapters/mini_swe_agent/bin/benchctl.py run \
+  --profile swebench_verified_baseline \
+  --id-list first_10 \
+  --model openai/DeepSeek-V4-Flash \
+  --try 1
+```
+
+Create a spec without running:
+
+```zsh
+python $BENCH_HOME/adapters/mini_swe_agent/bin/benchctl.py create \
+  --profile swebench_verified_smoke \
+  --id-list first_10 \
+  --try 1
 ```

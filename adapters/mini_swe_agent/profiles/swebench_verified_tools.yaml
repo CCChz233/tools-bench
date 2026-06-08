@@ -1,0 +1,23 @@
+id: swebench_verified_tools
+agent: mini_swe_agent
+benchmark: swebench_verified
+runner: sequential
+id_list: first_10
+model: openai/DeepSeek-V4-Flash
+toolset: loc_agent_available_cli
+tool_mode: available_cli
+locagent_cache_mode: readwrite
+locagent_refresh: false
+
+agent_config:
+  mini_config: swebench.yaml
+  step_limit: 250
+  cost_limit: 3.0
+  wall_time_limit_seconds: 1800
+  model_timeout: 120
+
+docker:
+  keep_images: false
+  pull_retries: 5
+
+conda_env: repomem

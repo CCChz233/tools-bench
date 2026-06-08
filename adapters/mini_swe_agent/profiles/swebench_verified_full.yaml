@@ -1,0 +1,21 @@
+id: swebench_verified_full
+agent: mini_swe_agent
+benchmark: swebench_verified
+runner: parallel
+dataset_mode: full
+id_list: all
+workers: 1
+model: openai/DeepSeek-V4-Flash
+
+agent_config:
+  mini_config: swebench.yaml
+  step_limit: 250
+  cost_limit: 3.0
+  wall_time_limit_seconds: 1800
+  model_timeout: 120
+
+docker:
+  keep_images: false
+  pull_retries: 5
+
+conda_env: repomem

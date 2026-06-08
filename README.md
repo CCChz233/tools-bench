@@ -36,32 +36,34 @@ Docs:
 - [Multi-SWE mini runbook](/Users/chz/bench/docs/multi_swe_bench_runbook.md)
 - [Server and offline runbook](/Users/chz/bench/docs/server_migration.md)
 
-mini-SWE-agent baseline entrypoint:
+mini-SWE-agent canonical entrypoint (`benchctl`):
 
 ```zsh
-/Users/chz/bench/adapters/mini_swe_agent/bin/run-mini-verified-ids-sequential.sh \
-  /Users/chz/bench/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt \
-  openai/DeepSeek-V4-Flash
+cd /Users/chz/bench
+conda activate repomem
+
+python adapters/mini_swe_agent/bin/benchctl.py run \
+  --profile swebench_verified_baseline \
+  --id-list first_10 \
+  --model openai/DeepSeek-V4-Flash \
+  --try 1
 ```
 
 mini-SWE-agent with available CLI tools:
 
 ```zsh
-/Users/chz/bench/adapters/mini_swe_agent/bin/run-mini-verified-ids-with-tools.sh \
-  /Users/chz/bench/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt \
-  openai/DeepSeek-V4-Flash
+python adapters/mini_swe_agent/bin/benchctl.py run \
+  --profile swebench_verified_tools \
+  --toolset loc_agent_available_cli \
+  --id-list first_10 \
+  --model openai/DeepSeek-V4-Flash
 ```
 
-Select a toolset with `TOOLS`:
+Shortcut wrapper:
 
 ```zsh
-TOOLS=repo_graph /Users/chz/bench/adapters/mini_swe_agent/bin/run-mini-verified-ids-with-tools.sh \
-  /Users/chz/bench/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt \
-  openai/DeepSeek-V4-Flash
-
-TOOLS=loc_agent,repo_graph /Users/chz/bench/adapters/mini_swe_agent/bin/run-mini-verified-ids-with-tools.sh \
-  /Users/chz/bench/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt \
-  openai/DeepSeek-V4-Flash
+./adapters/mini_swe_agent/bin/run-mini.sh baseline first_10 openai/DeepSeek-V4-Flash
+TOOLS=repo_graph ./adapters/mini_swe_agent/bin/run-mini.sh tools first_10 openai/DeepSeek-V4-Flash
 ```
 
 LocAgent tool entrypoints:
@@ -85,5 +87,12 @@ RepoGraph tool entrypoints:
 Multi-SWE mini offline preparation:
 
 ```zsh
-/Users/chz/bench/adapters/mini_swe_agent/bin/prepare-multi-swe-mini-offline.sh
+/Users/chz/bench/adapters/mini_swe_agent/bin/multi_swe/prepare-multi-swe-mini-offline.sh
+```
+
+SWE-bench Verified export as one Docker archive:
+
+```zsh
+FORCE_OVERWRITE=1 /Users/chz/bench/adapters/mini_swe_agent/bin/docker/save-docker-images-from-list.sh \
+  /Users/chz/bench/docker/manifests/swebench_verified__verified_test_50_ids.images.txt
 ```

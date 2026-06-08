@@ -8,9 +8,9 @@ export HUGGINGFACE_HUB_CACHE="${HUGGINGFACE_HUB_CACHE:-$HF_HOME/hub}"
 
 AGENT_HOME="${AGENT_HOME:-$BENCH_HOME/adapters/mini_swe_agent}"
 
-conda run --no-capture-output -n repomem python "$AGENT_HOME/bin/download_multi_swe_mini.py"
-conda run --no-capture-output -n repomem python "$AGENT_HOME/bin/index_multi_swe_mini.py"
-conda run --no-capture-output -n repomem python "$AGENT_HOME/bin/write_multi_swe_eval_config.py"
+conda run --no-capture-output -n repomem python "$AGENT_HOME/internal/multi_swe/download_multi_swe_mini.py"
+conda run --no-capture-output -n repomem python "$AGENT_HOME/internal/multi_swe/index_multi_swe_mini.py"
+conda run --no-capture-output -n repomem python "$AGENT_HOME/internal/multi_swe/write_multi_swe_eval_config.py"
 
 echo
 echo "Multi-SWE-bench mini prepared."

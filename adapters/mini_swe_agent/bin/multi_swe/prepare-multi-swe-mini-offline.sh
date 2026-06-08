@@ -12,30 +12,30 @@ PREFETCH_JOBS="${PREFETCH_JOBS:-4}"
 PULL_IMAGES="${PULL_IMAGES:-0}"
 PULL_RETRIES="${PULL_RETRIES:-5}"
 
-conda run --no-capture-output -n repomem python "$AGENT_HOME/bin/download_multi_swe_mini.py"
-conda run --no-capture-output -n repomem python "$AGENT_HOME/bin/index_multi_swe_mini.py"
+conda run --no-capture-output -n repomem python "$AGENT_HOME/internal/multi_swe/download_multi_swe_mini.py"
+conda run --no-capture-output -n repomem python "$AGENT_HOME/internal/multi_swe/index_multi_swe_mini.py"
 
 if [[ -n "$ID_LIST" ]]; then
   conda run --no-capture-output -n repomem python \
-    "$AGENT_HOME/bin/prefetch_multi_swe_repos.py" \
+    "$AGENT_HOME/internal/multi_swe/prefetch_multi_swe_repos.py" \
     --id-list "$ID_LIST" \
     --jobs "$PREFETCH_JOBS"
   conda run --no-capture-output -n repomem python \
-    "$AGENT_HOME/bin/generate_docker_image_list.py" \
+    "$AGENT_HOME/internal/docker/generate_docker_image_list.py" \
     multi_swe_mini \
     --id-list "$ID_LIST"
 else
   conda run --no-capture-output -n repomem python \
-    "$AGENT_HOME/bin/prefetch_multi_swe_repos.py" \
+    "$AGENT_HOME/internal/multi_swe/prefetch_multi_swe_repos.py" \
     --jobs "$PREFETCH_JOBS"
   conda run --no-capture-output -n repomem python \
-    "$AGENT_HOME/bin/generate_docker_image_list.py" \
+    "$AGENT_HOME/internal/docker/generate_docker_image_list.py" \
     multi_swe_mini
 fi
 
 export MULTI_SWE_NEED_CLONE=0
-conda run --no-capture-output -n repomem python "$AGENT_HOME/bin/write_multi_swe_eval_config.py"
-python "$AGENT_HOME/bin/prepare_server_transfer.py"
+conda run --no-capture-output -n repomem python "$AGENT_HOME/internal/multi_swe/write_multi_swe_eval_config.py"
+python "$AGENT_HOME/internal/docker/prepare_server_transfer.py"
 
 if [[ "$PULL_IMAGES" == "1" ]]; then
   if [[ -n "$ID_LIST" ]]; then
@@ -43,7 +43,7 @@ if [[ "$PULL_IMAGES" == "1" ]]; then
   else
     LIST_NAME="all"
   fi
-  PULL_RETRIES="$PULL_RETRIES" "$AGENT_HOME/bin/pull-docker-images-from-list.sh" \
+  PULL_RETRIES="$PULL_RETRIES" "$AGENT_HOME/bin/docker/pull-docker-images-from-list.sh" \
     "$BENCH_HOME/docker/manifests/multi_swe_mini__${LIST_NAME}.images.txt"
 fi
 

@@ -39,6 +39,7 @@ evals/
 
 # Docker image pull logs are local state; manifests stay tracked.
 docker/pulls/
+docker/exports/
 
 # Upstream demo outputs and trajectories are not needed for this benchmark repo.
 tools/loc_agent/source/evaluation/loc_output/

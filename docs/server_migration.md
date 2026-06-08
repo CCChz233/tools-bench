@@ -50,7 +50,7 @@ Use the offline path when:
 
 ```zsh
 cd /Users/chz/bench
-python /Users/chz/bench/adapters/mini_swe_agent/bin/prepare_server_transfer.py
+python /Users/chz/bench/adapters/mini_swe_agent/internal/docker/prepare_server_transfer.py
 ```
 
 ### Multi-SWE offline assets
@@ -59,14 +59,14 @@ If the target server has no network, prepare the Multi-SWE offline assets locall
 
 ```zsh
 cd /Users/chz/bench
-/Users/chz/bench/adapters/mini_swe_agent/bin/prepare-multi-swe-mini-offline.sh
+/Users/chz/bench/adapters/mini_swe_agent/bin/multi_swe/prepare-multi-swe-mini-offline.sh
 ```
 
 For a smaller offline subset:
 
 ```zsh
 cd /Users/chz/bench
-/Users/chz/bench/adapters/mini_swe_agent/bin/prepare-multi-swe-mini-offline.sh \
+/Users/chz/bench/adapters/mini_swe_agent/bin/multi_swe/prepare-multi-swe-mini-offline.sh \
   /Users/chz/bench/datasets/benchmarks/multi_swe_mini/ids/multi_swe_mini_smoke_1_ids.txt
 ```
 
@@ -91,7 +91,7 @@ For SWE-bench Verified, choose the exact image list you want to move:
 
 ```zsh
 cd /Users/chz/bench
-/Users/chz/bench/adapters/mini_swe_agent/bin/sync-bench-data-to-server.sh \
+/Users/chz/bench/adapters/mini_swe_agent/bin/docker/sync-bench-data-to-server.sh \
   user@server \
   /data/bench
 ```
@@ -100,7 +100,7 @@ Use `--canonical-only` only when the server will rebuild or redownload caches it
 
 ```zsh
 cd /Users/chz/bench
-/Users/chz/bench/adapters/mini_swe_agent/bin/sync-bench-data-to-server.sh \
+/Users/chz/bench/adapters/mini_swe_agent/bin/docker/sync-bench-data-to-server.sh \
   user@server \
   /data/bench \
   --canonical-only
@@ -113,21 +113,21 @@ cd /Users/chz/bench
 SWE-bench Verified smoke 10:
 
 ```zsh
-/data/bench/adapters/mini_swe_agent/bin/pull-docker-images-from-list.sh \
+/data/bench/adapters/mini_swe_agent/bin/docker/pull-docker-images-from-list.sh \
   /data/bench/docker/manifests/swebench_verified__verified_test_10_ids.images.txt
 ```
 
 Large lists require an explicit guard:
 
 ```zsh
-ALLOW_LARGE_PULL=1 /data/bench/adapters/mini_swe_agent/bin/pull-docker-images-from-list.sh \
+ALLOW_LARGE_PULL=1 /data/bench/adapters/mini_swe_agent/bin/docker/pull-docker-images-from-list.sh \
   /data/bench/docker/manifests/swebench_verified__all.images.txt
 ```
 
 Multi-SWE mini all:
 
 ```zsh
-ALLOW_LARGE_PULL=1 /data/bench/adapters/mini_swe_agent/bin/pull-docker-images-from-list.sh \
+ALLOW_LARGE_PULL=1 /data/bench/adapters/mini_swe_agent/bin/docker/pull-docker-images-from-list.sh \
   /data/bench/docker/manifests/multi_swe_mini__all.images.txt
 ```
 
@@ -136,7 +136,7 @@ ALLOW_LARGE_PULL=1 /data/bench/adapters/mini_swe_agent/bin/pull-docker-images-fr
 SWE-bench Verified verified 50:
 
 ```zsh
-/Users/chz/bench/adapters/mini_swe_agent/bin/relay-docker-images-to-server.sh \
+/Users/chz/bench/adapters/mini_swe_agent/bin/docker/relay-docker-images-to-server.sh \
   user@server \
   /Users/chz/bench/docker/manifests/swebench_verified__verified_test_50_ids.images.txt
 ```
@@ -144,9 +144,62 @@ SWE-bench Verified verified 50:
 Multi-SWE mini all:
 
 ```zsh
-ALLOW_LARGE_TRANSFER=1 /Users/chz/bench/adapters/mini_swe_agent/bin/relay-docker-images-to-server.sh \
+ALLOW_LARGE_TRANSFER=1 /Users/chz/bench/adapters/mini_swe_agent/bin/docker/relay-docker-images-to-server.sh \
   user@server \
   /Users/chz/bench/docker/manifests/multi_swe_mini__all.images.txt
+```
+
+### Offline server: export one archive, then copy it
+
+Use this path when you want one reproducible tarball instead of relaying each image directly into the remote Docker daemon.
+
+Create the archive locally:
+
+```zsh
+cd /Users/chz/bench
+FORCE_OVERWRITE=1 /Users/chz/bench/adapters/mini_swe_agent/bin/docker/save-docker-images-from-list.sh \
+  /Users/chz/bench/docker/manifests/swebench_verified__verified_test_50_ids.images.txt
+```
+
+This writes:
+
+- `/Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.docker-save.tar.gz`
+- `/Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.docker-save.metadata.json`
+- `/Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.resolved-images.txt`
+
+Copy the files to the server:
+
+```zsh
+rsync -avh --progress \
+  /Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.docker-save.tar.gz \
+  /Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.docker-save.metadata.json \
+  /Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.resolved-images.txt \
+  user@server:/data1/docker/
+```
+
+Load the archive on the server:
+
+```zsh
+gzip -dc /data1/docker/swebench_verified__verified_test_50_ids.docker-save.tar.gz | docker load
+```
+
+GPU176 example:
+
+```zsh
+rsync -avh --progress \
+  /Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.docker-save.tar.gz \
+  /Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.docker-save.metadata.json \
+  /Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.resolved-images.txt \
+  root@118.196.65.176:/data1/docker/
+
+ssh root@118.196.65.176 \
+  "sha256sum /data1/docker/swebench_verified__verified_test_50_ids.docker-save.tar.gz"
+```
+
+Expected SHA256 for the current verified-50 archive:
+
+```text
+38e5925ac8bd29679a0fcb7cc38af7b26fda055cf11e562cf19425c69db9b56e
 ```
 
 ## Verify On Server
@@ -154,7 +207,7 @@ ALLOW_LARGE_TRANSFER=1 /Users/chz/bench/adapters/mini_swe_agent/bin/relay-docker
 ```zsh
 cd /data/bench
 conda activate repomem
-python /data/bench/adapters/mini_swe_agent/bin/verify_offline_datasets.py
+python /data/bench/adapters/mini_swe_agent/internal/multi_swe/verify_offline_datasets.py
 ```
 
 Confirm the Multi-SWE eval config is offline-safe:
@@ -184,7 +237,7 @@ SWE-bench Verified baseline smoke 10:
 ```zsh
 cd /data/bench
 RUN_ID=server_verified_10 \
-/data/bench/adapters/mini_swe_agent/bin/run-mini-verified-ids-sequential.sh \
+/data/bench/adapters/mini_swe_agent/bin/run-mini.sh baseline \
   /data/bench/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt \
   openai/DeepSeek-V4-Flash
 ```
@@ -193,5 +246,5 @@ Multi-SWE evaluator:
 
 ```zsh
 cd /data/bench
-/data/bench/adapters/mini_swe_agent/bin/run-multi-swe-mini-eval.sh
+/data/bench/adapters/mini_swe_agent/bin/multi_swe/run-multi-swe-mini-eval.sh
 ```

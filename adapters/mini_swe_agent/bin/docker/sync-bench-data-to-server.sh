@@ -56,7 +56,7 @@ fi
 export BENCH_HOME="${BENCH_HOME:-$HOME/bench}"
 AGENT_HOME="$BENCH_HOME/adapters/mini_swe_agent"
 
-python "$AGENT_HOME/bin/prepare_server_transfer.py"
+python "$AGENT_HOME/internal/docker/prepare_server_transfer.py"
 
 ssh "$TARGET" "mkdir -p -- $REMOTE_HOME/agents $REMOTE_HOME/adapters $REMOTE_HOME/docker $REMOTE_HOME/experiments"
 
