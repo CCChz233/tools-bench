@@ -9,7 +9,7 @@ agent x benchmark x model x id-list -> experiments -> evals
 ## Core Directories
 
 - `docs`: runbooks and project notes
-- `datasets`: benchmark data, ID lists, generated subsets, and dataset caches
+- `datasets`: benchmark data in `benchmarks/` and repo caches in `repos/`
 - `docker`: Docker image manifests, pull logs, and transfer records
 - `agents`: agent source trees
 - `adapters`: agent x benchmark adapters, harnesses, and registry metadata
@@ -65,4 +65,4 @@ List current definitions:
 - `loc_agent` supports `swebench_verified` as a localization baseline.
 - `my_agent` is a local placeholder scaffold.
 - `swebench_verified` is ready locally with 500 test rows.
-- `multi_swe_mini` has local data and harness files, but runnable agent adapters are not complete yet.
+- `multi_swe_mini` has local data, image manifests, repo-prefetch support, offline transfer support, and evaluator wiring. Repair-agent comparison flows are still being expanded.

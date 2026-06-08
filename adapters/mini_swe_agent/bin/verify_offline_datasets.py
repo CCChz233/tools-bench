@@ -11,7 +11,7 @@ def count_jsonl(path: Path) -> int:
 
 def main() -> None:
     bench_home = Path(os.environ.get("BENCH_HOME", Path.home() / "bench")).expanduser().resolve()
-    default_hf_home = bench_home / "datasets" / "cache" / "hf"
+    default_hf_home = bench_home / "datasets" / "benchmarks" / "cache" / "hf"
     hf_home = Path(os.environ.get("HF_HOME") or default_hf_home).expanduser().resolve()
     if not hf_home.exists() and default_hf_home.exists():
         hf_home = default_hf_home
@@ -42,9 +42,9 @@ def main() -> None:
     if count_jsonl(multi_cache_path) != 400:
         raise ValueError(f"Multi-SWE cache: expected 400 rows in {multi_cache_path}")
 
-    verified_canonical = bench_home / "datasets" / "swebench_verified" / "full" / "test.jsonl"
+    verified_canonical = bench_home / "datasets" / "benchmarks" / "swebench_verified" / "full" / "test.jsonl"
     multi_canonical = (
-        bench_home / "datasets" / "multi_swe_mini" / "full" / "train.jsonl"
+        bench_home / "datasets" / "benchmarks" / "multi_swe_mini" / "full" / "train.jsonl"
     )
     if count_jsonl(verified_canonical) != 500:
         raise ValueError(f"Verified canonical file is invalid: {verified_canonical}")

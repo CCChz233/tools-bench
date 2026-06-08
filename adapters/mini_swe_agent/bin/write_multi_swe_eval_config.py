@@ -6,6 +6,17 @@ import sys
 from pathlib import Path
 
 
+def parse_bool(value: str | bool) -> bool:
+    if isinstance(value, bool):
+        return value
+    normalized = value.strip().lower()
+    if normalized in {"1", "true", "yes", "y", "on"}:
+        return True
+    if normalized in {"0", "false", "no", "n", "off"}:
+        return False
+    raise ValueError(f"invalid boolean value: {value}")
+
+
 def main() -> None:
     bench_home = Path(os.environ.get("BENCH_HOME", Path.home() / "bench")).expanduser().resolve()
     eval_dir = bench_home / "evals" / "multi_swe_mini" / "mini_swe_agent" / "default"
@@ -14,8 +25,13 @@ def main() -> None:
     dataset_file = (
         Path(sys.argv[2]).expanduser().resolve()
         if len(sys.argv) > 2
-        else bench_home / "datasets" / "multi_swe_mini" / "full" / "train.jsonl"
+        else bench_home / "datasets" / "benchmarks" / "multi_swe_mini" / "full" / "train.jsonl"
     )
+    repo_dir = Path(
+        os.environ.get("MULTI_SWE_REPO_DIR")
+        or bench_home / "datasets" / "repos" / "cache" / "repos" / "multi-swe"
+    ).expanduser().resolve()
+    need_clone = parse_bool(os.environ.get("MULTI_SWE_NEED_CLONE", "true"))
 
     config = {
         "mode": "evaluation",
@@ -26,8 +42,8 @@ def main() -> None:
         "output_dir": str(eval_dir / "harness-output"),
         "specifics": [],
         "skips": [],
-        "repo_dir": str(bench_home / "datasets" / "cache" / "repos" / "repos" / "multi-swe"),
-        "need_clone": True,
+        "repo_dir": str(repo_dir),
+        "need_clone": need_clone,
         "global_env": [],
         "clear_env": True,
         "stop_on_error": False,

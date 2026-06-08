@@ -15,7 +15,7 @@ This adapter runs `agents/mini_swe_agent/source` against supported benchmarks.
 cd /Users/chz/bench
 RUN_ID=baseline_deepseek_verified_10 \
 /Users/chz/bench/adapters/mini_swe_agent/bin/run-mini-verified-ids-sequential.sh \
-  /Users/chz/bench/datasets/swebench_verified/ids/verified_test_10_ids.txt \
+  /Users/chz/bench/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt \
   openai/DeepSeek-V4-Flash
 ```
 
@@ -44,7 +44,7 @@ This adapter precomputes tool outputs on the host, mounts read-only CLI shims in
 
 ```zsh
 /Users/chz/bench/adapters/mini_swe_agent/bin/run-mini-verified-ids-with-tools.sh \
-  /Users/chz/bench/datasets/swebench_verified/ids/verified_test_10_ids.txt \
+  /Users/chz/bench/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt \
   openai/DeepSeek-V4-Flash
 ```
 
@@ -63,3 +63,24 @@ Outputs land under:
 /Users/chz/bench/experiments/swebench_verified/mini_swe_agent/available_cli/<toolset>/<model>/<run_id>
 /Users/chz/bench/evals/swebench_verified/mini_swe_agent/available_cli/<toolset>/<model>/<run_id>
 ```
+
+## Multi-SWE Mini Offline Preparation
+
+Prepare the dataset, repo cache, image manifests, and offline evaluator config:
+
+```zsh
+cd /Users/chz/bench
+/Users/chz/bench/adapters/mini_swe_agent/bin/prepare-multi-swe-mini-offline.sh
+```
+
+This writes:
+
+- dataset under `/Users/chz/bench/datasets/benchmarks/multi_swe_mini`
+- repo cache under `/Users/chz/bench/datasets/repos/cache/repos/multi-swe`
+- image manifests under `/Users/chz/bench/docker/manifests`
+- eval config under `/Users/chz/bench/evals/multi_swe_mini/mini_swe_agent/default/config.json`
+
+For server transfer and offline execution, use:
+
+- [server migration runbook](/Users/chz/bench/docs/server_migration.md)
+- [offline server runbook](/Users/chz/bench/docs/offline_server_runbook.md)

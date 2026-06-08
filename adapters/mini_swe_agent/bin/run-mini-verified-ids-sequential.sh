@@ -2,7 +2,7 @@
 set -euo pipefail
 
 export BENCH_HOME="${BENCH_HOME:-$HOME/bench}"
-export HF_HOME="${HF_HOME:-$BENCH_HOME/datasets/cache/hf}"
+export HF_HOME="${HF_HOME:-$BENCH_HOME/datasets/benchmarks/cache/hf}"
 export HF_DATASETS_CACHE="${HF_DATASETS_CACHE:-$HF_HOME/datasets}"
 export HUGGINGFACE_HUB_CACHE="${HUGGINGFACE_HUB_CACHE:-$HF_HOME/hub}"
 
@@ -12,7 +12,7 @@ if [[ -f "$LOCAL_ENV" ]]; then
   source "$LOCAL_ENV"
 fi
 
-IDS_FILE="${1:-$BENCH_HOME/datasets/swebench_verified/ids/verified_mini_50_ids.txt}"
+IDS_FILE="${1:-$BENCH_HOME/datasets/benchmarks/swebench_verified/ids/verified_mini_50_ids.txt}"
 MODEL="${2:-${MSWEA_MODEL:-openai/DeepSeek-V4-Flash}}"
 KEEP_IMAGES="${KEEP_IMAGES:-0}"
 PULL_RETRIES="${PULL_RETRIES:-5}"
@@ -23,7 +23,7 @@ WALL_TIME_LIMIT_SECONDS="${WALL_TIME_LIMIT_SECONDS:-300}"
 IDS_BASENAME="${IDS_FILE:t:r}"
 MODEL_SLUG="$(printf '%s' "$MODEL" | LC_ALL=C tr -c 'A-Za-z0-9_.-' '_' | sed 's/_$//')"
 RUN_ID="${RUN_ID:-mini_swe_agent__swebench_verified__ids-${IDS_BASENAME}__model-${MODEL_SLUG}}"
-DATASET_DIR="$BENCH_HOME/datasets/swebench_verified/subsets/${IDS_BASENAME}"
+DATASET_DIR="$BENCH_HOME/datasets/benchmarks/swebench_verified/subsets/${IDS_BASENAME}"
 OUT_DIR="${OUT_DIR:-$BENCH_HOME/experiments/swebench_verified/mini_swe_agent/$MODEL_SLUG/$RUN_ID}"
 mkdir -p "$OUT_DIR/per-instance-logs"
 

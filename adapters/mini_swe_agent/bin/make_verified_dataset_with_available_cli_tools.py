@@ -15,7 +15,7 @@ def main() -> None:
 
     out_dir = Path(args.output_dataset_dir).expanduser().resolve()
     bench_home = Path(os.environ.get("BENCH_HOME", Path.home() / "bench")).expanduser().resolve()
-    full_path = bench_home / "datasets" / "swebench_verified" / "full" / "test.jsonl"
+    full_path = bench_home / "datasets" / "benchmarks" / "swebench_verified" / "full" / "test.jsonl"
     instructions = Path(args.instructions_path).expanduser().resolve().read_text()
 
     row = None

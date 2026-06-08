@@ -9,11 +9,11 @@ from pathlib import Path
 
 BENCHMARKS = {
     "swebench_verified": {
-        "dataset": Path("datasets/swebench_verified/full/test.jsonl"),
+        "dataset": Path("datasets/benchmarks/swebench_verified/full/test.jsonl"),
         "expected_rows": 500,
     },
     "multi_swe_mini": {
-        "dataset": Path("datasets/multi_swe_mini/full/train.jsonl"),
+        "dataset": Path("datasets/benchmarks/multi_swe_mini/full/train.jsonl"),
         "expected_rows": 400,
     },
 }

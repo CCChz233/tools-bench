@@ -14,7 +14,7 @@ def main() -> None:
     ids_path = Path(sys.argv[1]).expanduser().resolve()
     out_dir = Path(sys.argv[2]).expanduser().resolve()
     bench_home = Path(os.environ.get("BENCH_HOME", Path.home() / "bench")).expanduser().resolve()
-    full_path = bench_home / "datasets" / "swebench_verified" / "full" / "test.jsonl"
+    full_path = bench_home / "datasets" / "benchmarks" / "swebench_verified" / "full" / "test.jsonl"
 
     requested = [line.strip() for line in ids_path.read_text().splitlines() if line.strip()]
     requested_set = set(requested)

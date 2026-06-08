@@ -17,6 +17,20 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def include_in_checksum(path: Path, bench_home: Path) -> bool:
+    rel = path.relative_to(bench_home)
+    if rel.name == ".DS_Store":
+        return False
+    if rel.parts[:2] == ("datasets", "repos"):
+        return False
+    if rel.parts[:3] == ("datasets", "benchmarks", "cache"):
+        return False
+    blocked = {"raw", "subsets", "patches", "tasks"}
+    if any(part in blocked for part in rel.parts):
+        return False
+    return True
+
+
 def main() -> None:
     bench_home = Path(os.environ.get("BENCH_HOME", Path.home() / "bench")).expanduser().resolve()
     manifest_dir = bench_home / "docker" / "manifests"
@@ -43,10 +57,10 @@ def main() -> None:
         generate_image_list(bench_home=bench_home, benchmark=benchmark, rows=rows)
 
     id_specs = []
-    verified_ids_dir = bench_home / "datasets" / "swebench_verified" / "ids"
+    verified_ids_dir = bench_home / "datasets" / "benchmarks" / "swebench_verified" / "ids"
     for path in sorted(verified_ids_dir.glob("verified*.txt")):
         id_specs.append(("swebench_verified", path))
-    multi_ids_dir = bench_home / "datasets" / "multi_swe_mini" / "ids"
+    multi_ids_dir = bench_home / "datasets" / "benchmarks" / "multi_swe_mini" / "ids"
     for path in sorted(multi_ids_dir.glob("multi_swe_mini*.txt")):
         id_specs.append(("multi_swe_mini", path))
 
@@ -71,7 +85,7 @@ def main() -> None:
         path
         for root in ("datasets", "adapters/registry")
         for path in (bench_home / root).rglob("*")
-        if path.is_file() and path.name != ".DS_Store"
+        if path.is_file() and include_in_checksum(path, bench_home)
     ]
     checksum_paths.extend(
         path
@@ -91,15 +105,21 @@ def main() -> None:
         "datasets": dataset_summary,
         "hf_cache": {
             "verified": (
-                bench_home / "datasets" / "cache" / "hf" / "datasets" / "SWE-bench___swe-bench_verified"
+                bench_home / "datasets" / "benchmarks" / "cache" / "hf" / "datasets" / "SWE-bench___swe-bench_verified"
             ).exists(),
             "multi_swe_mini": (
                 bench_home
                 / "datasets"
+                / "benchmarks"
                 / "cache"
                 / "hf"
                 / "hub"
                 / "datasets--ByteDance-Seed--Multi-SWE-bench_mini"
+            ).exists(),
+        },
+        "repo_cache": {
+            "multi_swe_mini": (
+                bench_home / "datasets" / "repos" / "cache" / "repos" / "multi-swe"
             ).exists(),
         },
         "generated_image_lists": generated_lists,

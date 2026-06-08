@@ -2,7 +2,7 @@
 set -euo pipefail
 
 export BENCH_HOME="${BENCH_HOME:-$HOME/bench}"
-export HF_HOME="${HF_HOME:-$BENCH_HOME/datasets/cache/hf}"
+export HF_HOME="${HF_HOME:-$BENCH_HOME/datasets/benchmarks/cache/hf}"
 export HF_DATASETS_CACHE="${HF_DATASETS_CACHE:-$HF_HOME/datasets}"
 export HUGGINGFACE_HUB_CACHE="${HUGGINGFACE_HUB_CACHE:-$HF_HOME/hub}"
 
@@ -31,7 +31,7 @@ metadata = {
     "agent": "mini_swe_agent",
     "benchmark": "swebench_verified",
     "slice": slice_value,
-    "dataset_dir": "datasets/swebench_verified/full",
+    "dataset_dir": "datasets/benchmarks/swebench_verified/full",
     "model": model,
     "workers": int(workers),
     "created_at": datetime.now().isoformat(timespec="seconds"),
@@ -50,7 +50,7 @@ echo "console log: $OUT_DIR/console.log"
 echo
 
 conda run --no-capture-output -n repomem mini-extra swebench \
-  --subset "$BENCH_HOME/datasets/swebench_verified/full" \
+  --subset "$BENCH_HOME/datasets/benchmarks/swebench_verified/full" \
   --split test \
   --slice "$SLICE" \
   --workers "$WORKERS" \

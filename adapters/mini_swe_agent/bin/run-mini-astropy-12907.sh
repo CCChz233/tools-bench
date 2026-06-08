@@ -2,7 +2,7 @@
 set -euo pipefail
 
 export BENCH_HOME="${BENCH_HOME:-$HOME/bench}"
-export HF_HOME="${HF_HOME:-$BENCH_HOME/datasets/cache/hf}"
+export HF_HOME="${HF_HOME:-$BENCH_HOME/datasets/benchmarks/cache/hf}"
 export HF_DATASETS_CACHE="${HF_DATASETS_CACHE:-$HF_HOME/datasets}"
 export HUGGINGFACE_HUB_CACHE="${HUGGINGFACE_HUB_CACHE:-$HF_HOME/hub}"
 
@@ -17,7 +17,7 @@ OUT_DIR="$BENCH_HOME/experiments/swebench_verified/mini_swe_agent/manual/mini-re
 mkdir -p "$OUT_DIR"
 
 conda run --no-capture-output -n repomem mini-extra swebench-single \
-  --subset "$BENCH_HOME/datasets/swebench_verified/subsets/verified_astropy_12907" \
+  --subset "$BENCH_HOME/datasets/benchmarks/swebench_verified/subsets/verified_astropy_12907" \
   --split test \
   -i astropy__astropy-12907 \
   -m "$MODEL" \

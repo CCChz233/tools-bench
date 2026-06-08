@@ -78,7 +78,7 @@ def cache_dir(args: argparse.Namespace) -> Path:
 
 def index_dirs(dataset: str) -> tuple[Path, Path]:
     root = Path(
-        os.environ.get("LOCAGENT_INDEX_ROOT", BENCH_HOME / "datasets" / "cache" / "loc_agent" / "indexes")
+        os.environ.get("LOCAGENT_INDEX_ROOT", BENCH_HOME / "datasets" / "repos" / "loc_agent" / "indexes")
     ).expanduser().resolve()
     name = dataset_name(dataset)
     return root / name / "graph_index_v2.3", root / name / "BM25_index"
@@ -263,10 +263,10 @@ def run_locagent(args: argparse.Namespace, cache: Path) -> dict[str, Any]:
     graph_dir, bm25_dir = index_dirs(args.dataset)
     env = os.environ.copy()
     env["BENCH_HOME"] = str(BENCH_HOME)
-    env["HF_HOME"] = env.get("HF_HOME", str(BENCH_HOME / "datasets" / "cache" / "hf"))
+    env["HF_HOME"] = env.get("HF_HOME", str(BENCH_HOME / "datasets" / "benchmarks" / "cache" / "hf"))
     env["HF_DATASETS_CACHE"] = env.get("HF_DATASETS_CACHE", str(Path(env["HF_HOME"]) / "datasets"))
     env["HUGGINGFACE_HUB_CACHE"] = env.get("HUGGINGFACE_HUB_CACHE", str(Path(env["HF_HOME"]) / "hub"))
-    env["MPLCONFIGDIR"] = env.get("MPLCONFIGDIR", str(BENCH_HOME / "datasets" / "cache" / "matplotlib"))
+    env["MPLCONFIGDIR"] = env.get("MPLCONFIGDIR", str(BENCH_HOME / "datasets" / "repos" / "matplotlib"))
     env["GRAPH_INDEX_DIR"] = str(graph_dir)
     env["BM25_INDEX_DIR"] = str(bm25_dir)
     env["PYTHONPATH"] = f"{AGENT_HOME}:{env.get('PYTHONPATH', '')}"

@@ -67,8 +67,8 @@ def normalize_language(value: object, repo_key: str) -> str:
 
 def main() -> None:
     bench_home = Path(os.environ.get("BENCH_HOME", Path.home() / "bench")).expanduser().resolve()
-    full_path = bench_home / "datasets" / "multi_swe_mini" / "full" / "train.jsonl"
-    ids_dir = bench_home / "datasets" / "multi_swe_mini" / "ids"
+    full_path = bench_home / "datasets" / "benchmarks" / "multi_swe_mini" / "full" / "train.jsonl"
+    ids_dir = bench_home / "datasets" / "benchmarks" / "multi_swe_mini" / "ids"
     ids_dir.mkdir(parents=True, exist_ok=True)
 
     rows = []
@@ -106,7 +106,7 @@ def main() -> None:
             for language in sorted(by_language)
         },
     }
-    summary_path = bench_home / "datasets" / "multi_swe_mini" / "summary.json"
+    summary_path = bench_home / "datasets" / "benchmarks" / "multi_swe_mini" / "summary.json"
     summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
 
     print("rows:", summary["rows"])

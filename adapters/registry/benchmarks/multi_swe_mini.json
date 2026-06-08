@@ -4,7 +4,7 @@
   "dataset": {
     "source": "ByteDance-Seed/Multi-SWE-bench_mini",
     "split": "train",
-    "local_path": "datasets/multi_swe_mini/full/train.jsonl",
+    "local_path": "datasets/benchmarks/multi_swe_mini/full/train.jsonl",
     "row_count": 400,
     "id_field": "instance_id"
   },
@@ -18,15 +18,15 @@
     "config_path": "evals/multi_swe_mini/mini_swe_agent/default/config.json"
   },
   "id_lists": {
-    "all": "datasets/multi_swe_mini/ids/multi_swe_mini_all_ids.txt",
-    "c": "datasets/multi_swe_mini/ids/multi_swe_mini_c_ids.txt",
-    "cpp": "datasets/multi_swe_mini/ids/multi_swe_mini_cpp_ids.txt",
-    "go": "datasets/multi_swe_mini/ids/multi_swe_mini_go_ids.txt",
-    "java": "datasets/multi_swe_mini/ids/multi_swe_mini_java_ids.txt",
-    "javascript": "datasets/multi_swe_mini/ids/multi_swe_mini_javascript_ids.txt",
-    "python": "datasets/multi_swe_mini/ids/multi_swe_mini_python_ids.txt",
-    "rust": "datasets/multi_swe_mini/ids/multi_swe_mini_rust_ids.txt",
-    "typescript": "datasets/multi_swe_mini/ids/multi_swe_mini_typescript_ids.txt",
-    "smoke_1": "datasets/multi_swe_mini/ids/multi_swe_mini_smoke_1_ids.txt"
+    "all": "datasets/benchmarks/multi_swe_mini/ids/multi_swe_mini_all_ids.txt",
+    "c": "datasets/benchmarks/multi_swe_mini/ids/multi_swe_mini_c_ids.txt",
+    "cpp": "datasets/benchmarks/multi_swe_mini/ids/multi_swe_mini_cpp_ids.txt",
+    "go": "datasets/benchmarks/multi_swe_mini/ids/multi_swe_mini_go_ids.txt",
+    "java": "datasets/benchmarks/multi_swe_mini/ids/multi_swe_mini_java_ids.txt",
+    "javascript": "datasets/benchmarks/multi_swe_mini/ids/multi_swe_mini_javascript_ids.txt",
+    "python": "datasets/benchmarks/multi_swe_mini/ids/multi_swe_mini_python_ids.txt",
+    "rust": "datasets/benchmarks/multi_swe_mini/ids/multi_swe_mini_rust_ids.txt",
+    "typescript": "datasets/benchmarks/multi_swe_mini/ids/multi_swe_mini_typescript_ids.txt",
+    "smoke_1": "datasets/benchmarks/multi_swe_mini/ids/multi_swe_mini_smoke_1_ids.txt"
   }
 }

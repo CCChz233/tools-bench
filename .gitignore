@@ -23,8 +23,9 @@ htmlcov/
 !*/*/*/*.env.example
 keys.cfg
 
-# Benchmark data and local caches. Keep ID lists and small metadata in git.
-datasets/cache/
+# Benchmark data and local repo/cache state. Keep ID lists and small metadata in git.
+datasets/benchmarks/cache/
+datasets/repos/
 datasets/**/full/
 datasets/**/raw/
 datasets/**/subsets/

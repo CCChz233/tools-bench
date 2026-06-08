@@ -1,0 +1,21 @@
+{
+  "benchmark": "multi_swe_mini",
+  "generated_at": "2026-06-08T03:46:11.377388+00:00",
+  "dataset": "datasets/benchmarks/multi_swe_mini/full/train.jsonl",
+  "id_list": "datasets/benchmarks/multi_swe_mini/ids/multi_swe_mini_smoke_1_ids.txt",
+  "repo_root": "datasets/repos/cache/repos/multi-swe",
+  "selected_instances": 1,
+  "unique_repos": 1,
+  "dry_run": true,
+  "refresh": false,
+  "results": [
+    {
+      "repo": "astropy/astropy",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/astropy/astropy",
+      "required_commits": 1,
+      "status": "present",
+      "fetched": false,
+      "missing_commits": []
+    }
+  ]
+}

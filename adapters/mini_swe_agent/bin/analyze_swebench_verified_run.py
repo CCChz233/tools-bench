@@ -60,7 +60,7 @@ def main() -> None:
     parser.add_argument(
         "--ids",
         type=Path,
-        default=BENCH_HOME / "datasets" / "swebench_verified" / "ids" / "verified_test_50_ids.txt",
+        default=BENCH_HOME / "datasets" / "benchmarks" / "swebench_verified" / "ids" / "verified_test_50_ids.txt",
     )
     parser.add_argument("--model", default=None)
     parser.add_argument("--eval-dir", type=Path, default=None)

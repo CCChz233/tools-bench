@@ -2,7 +2,7 @@
 set -euo pipefail
 
 export BENCH_HOME="${BENCH_HOME:-$HOME/bench}"
-export HF_HOME="${HF_HOME:-$BENCH_HOME/datasets/cache/hf}"
+export HF_HOME="${HF_HOME:-$BENCH_HOME/datasets/benchmarks/cache/hf}"
 export HF_DATASETS_CACHE="${HF_DATASETS_CACHE:-$HF_HOME/datasets}"
 export HUGGINGFACE_HUB_CACHE="${HUGGINGFACE_HUB_CACHE:-$HF_HOME/hub}"
 
@@ -12,7 +12,7 @@ if [[ -f "$LOCAL_ENV" ]]; then
   source "$LOCAL_ENV"
 fi
 
-IDS_FILE="${1:-$BENCH_HOME/datasets/swebench_verified/ids/verified_test_10_ids.txt}"
+IDS_FILE="${1:-$BENCH_HOME/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt}"
 MODEL="${2:-${MSWEA_MODEL:-openai/DeepSeek-V4-Flash}}"
 TOOLS="${TOOLS:-loc_agent}"
 TOOL_MODE="${TOOL_MODE:-available_cli}"

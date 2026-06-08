@@ -4,7 +4,7 @@ set -euo pipefail
 export BENCH_HOME="${BENCH_HOME:-$HOME/bench}"
 
 CONFIG="$BENCH_HOME/evals/multi_swe_mini/mini_swe_agent/default/config.json"
-DATASET="$BENCH_HOME/datasets/multi_swe_mini/full/train.jsonl"
+DATASET="$BENCH_HOME/datasets/benchmarks/multi_swe_mini/full/train.jsonl"
 PREDICTIONS="$BENCH_HOME/evals/multi_swe_mini/mini_swe_agent/default/predictions.jsonl"
 LOG_DIR="$BENCH_HOME/evals/multi_swe_mini/mini_swe_agent/default/logs"
 CONSOLE_LOG="$LOG_DIR/console.log"

@@ -5,7 +5,7 @@ export BENCH_HOME="${BENCH_HOME:-$HOME/bench}"
 export TOOLS="${TOOLS:-loc_agent}"
 export TOOL_MODE="${TOOL_MODE:-available_cli}"
 
-IDS_FILE="${1:-$BENCH_HOME/datasets/swebench_verified/ids/verified_test_10_ids.txt}"
+IDS_FILE="${1:-$BENCH_HOME/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt}"
 MODEL="${2:-${MSWEA_MODEL:-openai/DeepSeek-V4-Flash}}"
 IDS_BASENAME="${IDS_FILE:t:r}"
 MODEL_SLUG="$(printf '%s' "$MODEL" | LC_ALL=C tr -c 'A-Za-z0-9_.-' '_' | sed 's/_$//')"

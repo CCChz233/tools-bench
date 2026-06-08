@@ -23,16 +23,16 @@ LocAgent needs graph and BM25 indexes before a run:
 
 ```zsh
 /Users/chz/bench/adapters/tools/loc_agent/swebench_verified/prepare-indexes.sh \
-  /Users/chz/bench/datasets/swebench_verified/ids/verified_test_10_ids.txt
+  /Users/chz/bench/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt
 ```
 
-Indexes are stored under `/Users/chz/bench/datasets/cache/loc_agent`.
+Indexes are stored under `/Users/chz/bench/datasets/repos/loc_agent`.
 
 ## Run
 
 ```zsh
 /Users/chz/bench/adapters/tools/loc_agent/swebench_verified/run.sh \
-  /Users/chz/bench/datasets/swebench_verified/ids/verified_test_10_ids.txt \
+  /Users/chz/bench/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt \
   openai/DeepSeek-V4-Flash
 ```
 

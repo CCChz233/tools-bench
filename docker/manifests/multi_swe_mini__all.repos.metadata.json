@@ -1,0 +1,357 @@
+{
+  "benchmark": "multi_swe_mini",
+  "generated_at": "2026-06-08T03:48:35.992515+00:00",
+  "dataset": "datasets/benchmarks/multi_swe_mini/full/train.jsonl",
+  "id_list": null,
+  "repo_root": "datasets/repos/cache/repos/multi-swe",
+  "selected_instances": 400,
+  "unique_repos": 43,
+  "dry_run": true,
+  "refresh": false,
+  "results": [
+    {
+      "repo": "BurntSushi/ripgrep",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/BurntSushi/ripgrep",
+      "required_commits": 2,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "alibaba/fastjson2",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/alibaba/fastjson2",
+      "required_commits": 1,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "anuraghazra/github-readme-stats",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/anuraghazra/github-readme-stats",
+      "required_commits": 3,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "apache/dubbo",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/apache/dubbo",
+      "required_commits": 1,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "astropy/astropy",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/astropy/astropy",
+      "required_commits": 3,
+      "status": "present",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "axios/axios",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/axios/axios",
+      "required_commits": 1,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "catchorg/Catch2",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/catchorg/Catch2",
+      "required_commits": 4,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "clap-rs/clap",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/clap-rs/clap",
+      "required_commits": 34,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "cli/cli",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/cli/cli",
+      "required_commits": 48,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "darkreader/darkreader",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/darkreader/darkreader",
+      "required_commits": 2,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "django/django",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/django/django",
+      "required_commits": 18,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "elastic/logstash",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/elastic/logstash",
+      "required_commits": 16,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "facebook/zstd",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/facebook/zstd",
+      "required_commits": 11,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "fasterxml/jackson-core",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/fasterxml/jackson-core",
+      "required_commits": 8,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "fasterxml/jackson-databind",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/fasterxml/jackson-databind",
+      "required_commits": 16,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "fasterxml/jackson-dataformat-xml",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/fasterxml/jackson-dataformat-xml",
+      "required_commits": 2,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "fmtlib/fmt",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/fmtlib/fmt",
+      "required_commits": 17,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "google/gson",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/google/gson",
+      "required_commits": 2,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "googlecontainertools/jib",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/googlecontainertools/jib",
+      "required_commits": 2,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "iamkun/dayjs",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/iamkun/dayjs",
+      "required_commits": 7,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "jqlang/jq",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/jqlang/jq",
+      "required_commits": 6,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "matplotlib/matplotlib",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/matplotlib/matplotlib",
+      "required_commits": 4,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "mockito/mockito",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/mockito/mockito",
+      "required_commits": 2,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "mui/material-ui",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/mui/material-ui",
+      "required_commits": 37,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "mwaskom/seaborn",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/mwaskom/seaborn",
+      "required_commits": 1,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "nlohmann/json",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/nlohmann/json",
+      "required_commits": 21,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "nushell/nushell",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/nushell/nushell",
+      "required_commits": 1,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "ponylang/ponyc",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/ponylang/ponyc",
+      "required_commits": 33,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "psf/requests",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/psf/requests",
+      "required_commits": 1,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "pydata/xarray",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/pydata/xarray",
+      "required_commits": 2,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "pylint-dev/pylint",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/pylint-dev/pylint",
+      "required_commits": 1,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/pytest-dev/pytest",
+      "required_commits": 3,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "scikit-learn/scikit-learn",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/scikit-learn/scikit-learn",
+      "required_commits": 3,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "serde-rs/serde",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/serde-rs/serde",
+      "required_commits": 1,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "sharkdp/fd",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/sharkdp/fd",
+      "required_commits": 3,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "simdjson/simdjson",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/simdjson/simdjson",
+      "required_commits": 8,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "sphinx-doc/sphinx",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/sphinx-doc/sphinx",
+      "required_commits": 7,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "sveltejs/svelte",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/sveltejs/svelte",
+      "required_commits": 38,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "sympy/sympy",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/sympy/sympy",
+      "required_commits": 7,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "tokio-rs/tokio",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/tokio-rs/tokio",
+      "required_commits": 7,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "tokio-rs/tracing",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/tokio-rs/tracing",
+      "required_commits": 2,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "vuejs/core",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/vuejs/core",
+      "required_commits": 9,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    },
+    {
+      "repo": "zeromicro/go-zero",
+      "repo_dir": "/Users/chz/bench/datasets/repos/cache/repos/multi-swe/zeromicro/go-zero",
+      "required_commits": 1,
+      "status": "would-clone",
+      "fetched": false,
+      "missing_commits": []
+    }
+  ]
+}

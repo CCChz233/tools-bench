@@ -2,10 +2,10 @@
 set -euo pipefail
 
 export BENCH_HOME="${BENCH_HOME:-$HOME/bench}"
-export HF_HOME="${HF_HOME:-$BENCH_HOME/datasets/cache/hf}"
+export HF_HOME="${HF_HOME:-$BENCH_HOME/datasets/benchmarks/cache/hf}"
 export HF_DATASETS_CACHE="${HF_DATASETS_CACHE:-$HF_HOME/datasets}"
 export HUGGINGFACE_HUB_CACHE="${HUGGINGFACE_HUB_CACHE:-$HF_HOME/hub}"
-export MPLCONFIGDIR="${MPLCONFIGDIR:-$BENCH_HOME/datasets/cache/matplotlib}"
+export MPLCONFIGDIR="${MPLCONFIGDIR:-$BENCH_HOME/datasets/repos/matplotlib}"
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
 export TOKENIZERS_PARALLELISM="${TOKENIZERS_PARALLELISM:-false}"
 
@@ -19,7 +19,7 @@ elif [[ -f "$FALLBACK_ENV" ]]; then
   source "$FALLBACK_ENV"
 fi
 
-IDS_FILE="${1:-$BENCH_HOME/datasets/swebench_verified/ids/verified_test_10_ids.txt}"
+IDS_FILE="${1:-$BENCH_HOME/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt}"
 MODEL="${2:-${LOCAGENT_MODEL:-${MSWEA_MODEL:-openai/DeepSeek-V4-Flash}}}"
 DATASET="${LOCAGENT_DATASET:-SWE-bench/SWE-bench_Verified}"
 SPLIT="${LOCAGENT_SPLIT:-test}"
@@ -29,7 +29,7 @@ NUM_SAMPLES="${LOCAGENT_NUM_SAMPLES:-2}"
 TIMEOUT="${LOCAGENT_TIMEOUT:-900}"
 USE_FUNCTION_CALLING="${LOCAGENT_USE_FUNCTION_CALLING:-1}"
 SIMPLE_DESC="${LOCAGENT_SIMPLE_DESC:-1}"
-INDEX_ROOT="${LOCAGENT_INDEX_ROOT:-$BENCH_HOME/datasets/cache/loc_agent/indexes}"
+INDEX_ROOT="${LOCAGENT_INDEX_ROOT:-$BENCH_HOME/datasets/repos/loc_agent/indexes}"
 
 conda run --no-capture-output -n "$CONDA_ENV" python - <<'PY'
 import httpx

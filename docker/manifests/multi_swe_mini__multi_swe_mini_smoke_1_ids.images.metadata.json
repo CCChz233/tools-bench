@@ -1,8 +1,8 @@
 {
   "benchmark": "multi_swe_mini",
-  "dataset": "datasets/multi_swe_bench_mini/full/train.jsonl",
-  "id_list": "datasets/ids/multi_swe_mini_smoke_1_ids.txt",
-  "image_list": "docker_cache/manifests/multi_swe_mini__multi_swe_mini_smoke_1_ids.images.txt",
+  "dataset": "datasets/benchmarks/multi_swe_mini/full/train.jsonl",
+  "id_list": "datasets/benchmarks/multi_swe_mini/ids/multi_swe_mini_smoke_1_ids.txt",
+  "image_list": "docker/manifests/multi_swe_mini__multi_swe_mini_smoke_1_ids.images.txt",
   "image_count": 1,
-  "generated_at": "2026-06-05T02:55:24.462848+00:00"
+  "generated_at": "2026-06-08T03:48:11.913719+00:00"
 }

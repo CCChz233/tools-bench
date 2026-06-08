@@ -7,7 +7,7 @@ Usage:
   sync-bench-data-to-server.sh <user@server> [remote-bench-path] [options]
 
 Options:
-  --canonical-only   Do not upload datasets/cache/hf.
+  --canonical-only   Do not upload datasets/benchmarks/cache/hf.
   --include-results  Also upload experiments and evals.
   --dry-run          Show what rsync would transfer.
 
@@ -79,7 +79,7 @@ if [[ -d "$BENCH_HOME/experiments/specs/templates" ]]; then
   ROOT_ITEMS+=(experiments/specs/templates)
 fi
 if [[ "$INCLUDE_HF_CACHE" == "1" ]]; then
-  ROOT_ITEMS+=(datasets/cache/hf)
+  ROOT_ITEMS+=(datasets/benchmarks/cache/hf)
 fi
 if [[ "$INCLUDE_RESULTS" == "1" ]]; then
   ROOT_ITEMS+=(experiments evals)
@@ -100,5 +100,5 @@ rsync "${RSYNC_ARGS[@]}" \
 echo
 echo "Data sync complete."
 echo "remote: $TARGET:$REMOTE_HOME"
-echo "datasets/cache/hf included: $INCLUDE_HF_CACHE"
+echo "datasets/benchmarks/cache/hf included: $INCLUDE_HF_CACHE"
 echo "results included: $INCLUDE_RESULTS"

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 export BENCH_HOME="${BENCH_HOME:-$HOME/bench}"
-export HF_HOME="${HF_HOME:-$BENCH_HOME/datasets/cache/hf}"
+export HF_HOME="${HF_HOME:-$BENCH_HOME/datasets/benchmarks/cache/hf}"
 export HF_DATASETS_CACHE="${HF_DATASETS_CACHE:-$HF_HOME/datasets}"
 export HUGGINGFACE_HUB_CACHE="${HUGGINGFACE_HUB_CACHE:-$HF_HOME/hub}"
 
@@ -14,6 +14,6 @@ conda run --no-capture-output -n repomem python "$AGENT_HOME/bin/write_multi_swe
 
 echo
 echo "Multi-SWE-bench mini prepared."
-echo "dataset: $BENCH_HOME/datasets/multi_swe_mini/full/train.jsonl"
-echo "ids: $BENCH_HOME/datasets/multi_swe_mini/ids/multi_swe_mini_all_ids.txt"
+echo "dataset: $BENCH_HOME/datasets/benchmarks/multi_swe_mini/full/train.jsonl"
+echo "ids: $BENCH_HOME/datasets/benchmarks/multi_swe_mini/ids/multi_swe_mini_all_ids.txt"
 echo "config: $BENCH_HOME/evals/multi_swe_mini/mini_swe_agent/default/config.json"

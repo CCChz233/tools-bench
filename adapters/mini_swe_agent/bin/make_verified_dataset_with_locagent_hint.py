@@ -26,7 +26,7 @@ def main() -> None:
     instance_id = sys.argv[1]
     out_dir = Path(sys.argv[2]).expanduser().resolve()
     bench_home = Path(os.environ.get("BENCH_HOME", Path.home() / "bench")).expanduser().resolve()
-    full_path = bench_home / "datasets" / "swebench_verified" / "full" / "test.jsonl"
+    full_path = bench_home / "datasets" / "benchmarks" / "swebench_verified" / "full" / "test.jsonl"
 
     row = None
     for line in full_path.read_text().splitlines():

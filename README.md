@@ -4,7 +4,7 @@ This workspace runs baseline and comparison experiments for code agents across m
 
 ```text
 docs/          documentation
-datasets/      benchmark data, ID lists, subsets, and dataset caches
+datasets/      benchmark datasets in benchmarks/ and code repos in repos/
 docker/        benchmark Docker manifests and pull/transfer records
 agents/        agent source trees
 tools/         reusable CLI tools exposed to runner agents
@@ -26,13 +26,21 @@ Current tools:
 Current benchmarks:
 
 - `swebench_verified`: ready locally.
-- `multi_swe_mini`: dataset and harness are present; agent adapters are still partial.
+- `multi_swe_mini`: dataset, repo prefetch, offline prep, and evaluator wiring are present; end-to-end repair-agent experiments are still being expanded.
+
+Docs:
+
+- [Workspace layout](/Users/chz/bench/docs/file_layout.md)
+- [Platform overview](/Users/chz/bench/docs/project_platform.md)
+- [SWE-bench Verified runbook](/Users/chz/bench/docs/swebench_runbook.md)
+- [Multi-SWE mini runbook](/Users/chz/bench/docs/multi_swe_bench_runbook.md)
+- [Server and offline runbook](/Users/chz/bench/docs/server_migration.md)
 
 mini-SWE-agent baseline entrypoint:
 
 ```zsh
 /Users/chz/bench/adapters/mini_swe_agent/bin/run-mini-verified-ids-sequential.sh \
-  /Users/chz/bench/datasets/swebench_verified/ids/verified_test_10_ids.txt \
+  /Users/chz/bench/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt \
   openai/DeepSeek-V4-Flash
 ```
 
@@ -40,7 +48,7 @@ mini-SWE-agent with available CLI tools:
 
 ```zsh
 /Users/chz/bench/adapters/mini_swe_agent/bin/run-mini-verified-ids-with-tools.sh \
-  /Users/chz/bench/datasets/swebench_verified/ids/verified_test_10_ids.txt \
+  /Users/chz/bench/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt \
   openai/DeepSeek-V4-Flash
 ```
 
@@ -48,11 +56,11 @@ Select a toolset with `TOOLS`:
 
 ```zsh
 TOOLS=repo_graph /Users/chz/bench/adapters/mini_swe_agent/bin/run-mini-verified-ids-with-tools.sh \
-  /Users/chz/bench/datasets/swebench_verified/ids/verified_test_10_ids.txt \
+  /Users/chz/bench/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt \
   openai/DeepSeek-V4-Flash
 
 TOOLS=loc_agent,repo_graph /Users/chz/bench/adapters/mini_swe_agent/bin/run-mini-verified-ids-with-tools.sh \
-  /Users/chz/bench/datasets/swebench_verified/ids/verified_test_10_ids.txt \
+  /Users/chz/bench/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt \
   openai/DeepSeek-V4-Flash
 ```
 
@@ -60,7 +68,7 @@ LocAgent tool entrypoints:
 
 ```zsh
 /Users/chz/bench/adapters/tools/loc_agent/swebench_verified/prepare-indexes.sh \
-  /Users/chz/bench/datasets/swebench_verified/ids/verified_test_10_ids.txt
+  /Users/chz/bench/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt
 
 /Users/chz/bench/adapters/tools/loc_agent/bin/locagent locate \
   --instance-id astropy__astropy-13033 \
@@ -72,4 +80,10 @@ RepoGraph tool entrypoints:
 ```zsh
 /Users/chz/bench/adapters/tools/repo_graph/bin/repograph search <term> \
   --repo /path/to/repo
+```
+
+Multi-SWE mini offline preparation:
+
+```zsh
+/Users/chz/bench/adapters/mini_swe_agent/bin/prepare-multi-swe-mini-offline.sh
 ```

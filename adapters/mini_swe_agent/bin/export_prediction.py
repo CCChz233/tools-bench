@@ -6,7 +6,7 @@ import subprocess
 
 BENCH = Path(os.environ.get("BENCH_HOME", Path.home() / "bench")).expanduser().resolve()
 INSTANCE_ID = "astropy__astropy-12907"
-REPO_DIR = BENCH / "datasets" / "cache" / "repos" / "repos" / "astropy"
+REPO_DIR = BENCH / "datasets" / "repos" / "cache" / "repos" / "astropy"
 OUT = (
     BENCH
     / "evals"

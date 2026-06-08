@@ -2,10 +2,10 @@
 set -euo pipefail
 
 export BENCH_HOME="${BENCH_HOME:-$HOME/bench}"
-export HF_HOME="${HF_HOME:-$BENCH_HOME/datasets/cache/hf}"
+export HF_HOME="${HF_HOME:-$BENCH_HOME/datasets/benchmarks/cache/hf}"
 export HF_DATASETS_CACHE="${HF_DATASETS_CACHE:-$HF_HOME/datasets}"
 export HUGGINGFACE_HUB_CACHE="${HUGGINGFACE_HUB_CACHE:-$HF_HOME/hub}"
-export MPLCONFIGDIR="${MPLCONFIGDIR:-$BENCH_HOME/datasets/cache/matplotlib}"
+export MPLCONFIGDIR="${MPLCONFIGDIR:-$BENCH_HOME/datasets/repos/matplotlib}"
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
 export TOKENIZERS_PARALLELISM="${TOKENIZERS_PARALLELISM:-false}"
 
@@ -19,13 +19,13 @@ elif [[ -f "$FALLBACK_ENV" ]]; then
   source "$FALLBACK_ENV"
 fi
 
-IDS_FILE="${1:-$BENCH_HOME/datasets/swebench_verified/ids/verified_test_10_ids.txt}"
+IDS_FILE="${1:-$BENCH_HOME/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt}"
 DATASET="${LOCAGENT_DATASET:-SWE-bench/SWE-bench_Verified}"
 SPLIT="${LOCAGENT_SPLIT:-test}"
 CONDA_ENV="${LOCAGENT_CONDA_ENV:-locagent}"
 NUM_PROCESSES="${LOCAGENT_INDEX_NUM_PROCESSES:-4}"
-INDEX_ROOT="${LOCAGENT_INDEX_ROOT:-$BENCH_HOME/datasets/cache/loc_agent/indexes}"
-REPO_CACHE="${LOCAGENT_REPO_CACHE:-$BENCH_HOME/datasets/cache/loc_agent/repos}"
+INDEX_ROOT="${LOCAGENT_INDEX_ROOT:-$BENCH_HOME/datasets/repos/loc_agent/indexes}"
+REPO_CACHE="${LOCAGENT_REPO_CACHE:-$BENCH_HOME/datasets/repos/loc_agent/repos}"
 DOWNLOAD_REPOS="${LOCAGENT_DOWNLOAD_REPOS:-1}"
 
 IDS_BASENAME="${IDS_FILE:t:r}"

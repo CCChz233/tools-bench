@@ -1,8 +1,8 @@
 {
   "benchmark": "swebench_verified",
-  "dataset": "datasets/verified_full/test.jsonl",
-  "id_list": "datasets/ids/verified_test_50_ids.txt",
-  "image_list": "docker_cache/manifests/swebench_verified__verified_test_50_ids.images.txt",
+  "dataset": "datasets/benchmarks/swebench_verified/full/test.jsonl",
+  "id_list": "datasets/benchmarks/swebench_verified/ids/verified_test_50_ids.txt",
+  "image_list": "docker/manifests/swebench_verified__verified_test_50_ids.images.txt",
   "image_count": 50,
-  "generated_at": "2026-06-05T02:55:24.457383+00:00"
+  "generated_at": "2026-06-08T03:48:11.910845+00:00"
 }

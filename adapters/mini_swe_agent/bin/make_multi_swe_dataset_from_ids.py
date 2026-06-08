@@ -16,7 +16,7 @@ def main() -> None:
     bench_home = Path(os.environ.get("BENCH_HOME", Path.home() / "bench")).expanduser().resolve()
     ids_path = Path(sys.argv[1]).expanduser().resolve()
     out_dir = Path(sys.argv[2]).expanduser().resolve()
-    full_path = bench_home / "datasets" / "multi_swe_mini" / "full" / "train.jsonl"
+    full_path = bench_home / "datasets" / "benchmarks" / "multi_swe_mini" / "full" / "train.jsonl"
 
     requested = [line.strip() for line in ids_path.read_text().splitlines() if line.strip()]
     duplicates = sorted({iid for iid in requested if requested.count(iid) > 1})

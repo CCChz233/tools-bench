@@ -36,7 +36,7 @@ def main() -> None:
     bench_home = Path(os.environ.get("BENCH_HOME", Path.home() / "bench")).expanduser().resolve()
     input_path = Path(sys.argv[1]).expanduser().resolve()
     output_path = Path(sys.argv[2]).expanduser().resolve()
-    dataset_path = bench_home / "datasets" / "multi_swe_mini" / "full" / "train.jsonl"
+    dataset_path = bench_home / "datasets" / "benchmarks" / "multi_swe_mini" / "full" / "train.jsonl"
 
     patches = load_patch_rows(input_path)
     rows_by_id = {}

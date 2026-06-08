@@ -23,6 +23,6 @@ Run mini-SWE-agent with only this tool:
 
 ```zsh
 TOOLS=repo_graph /Users/chz/bench/adapters/mini_swe_agent/bin/run-mini-verified-ids-with-tools.sh \
-  /Users/chz/bench/datasets/swebench_verified/ids/verified_test_10_ids.txt \
+  /Users/chz/bench/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt \
   openai/DeepSeek-V4-Flash
 ```

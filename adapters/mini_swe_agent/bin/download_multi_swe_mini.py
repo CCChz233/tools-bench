@@ -21,8 +21,8 @@ def main() -> None:
         set_client_factory(lambda: httpx.Client(verify=False, timeout=timeout))
 
     bench_home = Path(os.environ.get("BENCH_HOME", Path.home() / "bench")).expanduser().resolve()
-    raw_dir = bench_home / "datasets" / "multi_swe_mini" / "raw"
-    full_dir = bench_home / "datasets" / "multi_swe_mini" / "full"
+    raw_dir = bench_home / "datasets" / "benchmarks" / "multi_swe_mini" / "raw"
+    full_dir = bench_home / "datasets" / "benchmarks" / "multi_swe_mini" / "full"
     raw_dir.mkdir(parents=True, exist_ok=True)
     full_dir.mkdir(parents=True, exist_ok=True)
 
@@ -69,7 +69,7 @@ def main() -> None:
         "last_instance_id": last_id,
         "columns": sorted(keys),
     }
-    metadata_path = bench_home / "datasets" / "multi_swe_mini" / "metadata.json"
+    metadata_path = bench_home / "datasets" / "benchmarks" / "multi_swe_mini" / "metadata.json"
     metadata_path.write_text(json.dumps(metadata, indent=2, ensure_ascii=False) + "\n")
 
     print("dataset:", DATASET_REPO)
