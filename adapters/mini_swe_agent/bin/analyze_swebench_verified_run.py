@@ -38,7 +38,14 @@ def latest_exit_status_file(run_dir: Path) -> Path | None:
         except ValueError:
             return path.stat().st_mtime
 
-    files = sorted(run_dir.glob("exit_statuses_*.yaml"), key=key)
+    patterns = [
+        run_dir.glob("exit_statuses_*.yaml"),
+        (run_dir / "logs" / "exit_statuses").glob("exit_statuses_*.yaml"),
+    ]
+    files: list[Path] = []
+    for matches in patterns:
+        files.extend(matches)
+    files = sorted(files, key=key)
     return files[-1] if files else None
 
 

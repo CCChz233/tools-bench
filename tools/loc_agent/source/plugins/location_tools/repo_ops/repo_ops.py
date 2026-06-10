@@ -1,5 +1,4 @@
 import pickle
-import ast
 import json
 import os
 import re
@@ -539,9 +538,6 @@ def search_code_snippets(
         # Combined search for a module name and within a specific file pattern
         result = search_code_snippets(search_terms=["MyClass"], file_path_or_pattern="src/**/*.py")
     """
-    search_terms = _coerce_optional_list_argument(search_terms)
-    line_nums = _coerce_optional_int_list_argument(line_nums)
-    file_path_or_pattern = _coerce_scalar_argument(file_path_or_pattern)
     
     files, _, _ = get_current_repo_modules()
     all_file_paths = [file['name'] for file in files]
@@ -691,7 +687,6 @@ def search_code_snippets(
 
 
 def get_entity_contents(entity_names: List[str]):
-    entity_names = _coerce_list_argument(entity_names)
     searcher = get_graph_entity_searcher()
     
     result = ''
@@ -875,11 +870,6 @@ def _validate_graph_explorer_inputs(
 ):
     """evaluate input arguments
     """
-    start_entities = _coerce_list_argument(start_entities)
-    node_type_filter = _coerce_optional_list_argument(node_type_filter)
-    edge_type_filter = _coerce_optional_list_argument(edge_type_filter)
-    direction = _coerce_scalar_argument(direction)
-    traversal_depth = _coerce_int_argument(traversal_depth)
 
     # assert len(invalid_entities) == 0, (
     #     f"Invalid value for `start_entities`: entities {invalid_entities} are not in the repository graph."
@@ -941,75 +931,6 @@ def _validate_graph_explorer_inputs(
     return valid_entities, hints
 
 
-def _parse_string_argument(value: str):
-    value = value.strip()
-    if value == "":
-        return None
-    try:
-        return json.loads(value)
-    except Exception:
-        pass
-    try:
-        return ast.literal_eval(value)
-    except Exception:
-        return value
-
-
-def _coerce_scalar_argument(value):
-    if isinstance(value, str):
-        parsed = _parse_string_argument(value)
-        if isinstance(parsed, str):
-            return parsed
-        return parsed
-    return value
-
-
-def _coerce_int_argument(value):
-    value = _coerce_scalar_argument(value)
-    if isinstance(value, bool):
-        return int(value)
-    if isinstance(value, int):
-        return value
-    if isinstance(value, float) and value.is_integer():
-        return int(value)
-    if isinstance(value, str):
-        return int(value.strip())
-    return value
-
-
-def _coerce_optional_list_argument(value):
-    if value is None:
-        return None
-    if isinstance(value, str) and value.strip().lower() in {"", "none", "null"}:
-        return None
-    return _coerce_list_argument(value)
-
-
-def _coerce_optional_int_list_argument(value):
-    values = _coerce_optional_list_argument(value)
-    if values is None:
-        return None
-    return [_coerce_int_argument(item) for item in values]
-
-
-def _coerce_list_argument(value):
-    if isinstance(value, list):
-        return value
-    if isinstance(value, tuple):
-        return list(value)
-    if isinstance(value, str):
-        parsed = _parse_string_argument(value)
-        if parsed is None:
-            return []
-        if isinstance(parsed, list):
-            return parsed
-        if isinstance(parsed, tuple):
-            return list(parsed)
-        if isinstance(parsed, str):
-            return [parsed]
-    return [value]
-
-
 def explore_graph_structure(
         start_entities: List[str],
         direction: str = 'downstream',
@@ -1033,11 +954,6 @@ def explore_graph_structure(
 
     Returns:
     """
-    start_entities = _coerce_list_argument(start_entities)
-    direction = _coerce_scalar_argument(direction)
-    traversal_depth = _coerce_int_argument(traversal_depth)
-    entity_type_filter = _coerce_optional_list_argument(entity_type_filter)
-    dependency_type_filter = _coerce_optional_list_argument(dependency_type_filter)
     start_entities, hints = _validate_graph_explorer_inputs(start_entities, direction, traversal_depth,
                                             entity_type_filter, dependency_type_filter)
     G = get_graph()
@@ -1127,11 +1043,6 @@ def explore_tree_structure(
     result : object
         An object representing the traversal results, which includes discovered entities and their dependencies.
     """
-    start_entities = _coerce_list_argument(start_entities)
-    direction = _coerce_scalar_argument(direction)
-    traversal_depth = _coerce_int_argument(traversal_depth)
-    entity_type_filter = _coerce_optional_list_argument(entity_type_filter)
-    dependency_type_filter = _coerce_optional_list_argument(dependency_type_filter)
     start_entities, hints = _validate_graph_explorer_inputs(start_entities, direction, traversal_depth,
                                                             entity_type_filter, dependency_type_filter)
     G = get_graph()

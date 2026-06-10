@@ -14,8 +14,19 @@ This directory makes the project usable as a multi-agent, multi-benchmark experi
 
 ## Tools
 
+Registry JSON (adapter metadata):
+
 - `tools/loc_agent.json`
 - `tools/repo_graph.json`
+
+Upstream clones (see `$BENCH_HOME/tools/README.md`):
+
+- `aider_repomap` — [Aider-AI/aider](https://github.com/Aider-AI/aider) (RepoMap inside aider)
+- `repo_graph` — [ozyyshr/RepoGraph](https://github.com/ozyyshr/RepoGraph)
+- `loc_agent` — [gersteinlab/LocAgent](https://github.com/gersteinlab/LocAgent)
+- `serena` — [oraios/serena](https://github.com/oraios/serena)
+- `codebase_memory_mcp` — [DeusData/codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp)
+- `gitnexus` — [abhigyanpatwari/GitNexus](https://github.com/abhigyanpatwari/GitNexus)
 
 ## Toolsets
 

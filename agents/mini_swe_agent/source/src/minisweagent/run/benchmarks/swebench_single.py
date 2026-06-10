@@ -93,7 +93,10 @@ def main(
         config.get("agent", {}),
         default_type="interactive",
     )
-    agent.run(instance["problem_statement"])
+    template_kwargs = {}
+    if instance.get("available_cli_tools"):
+        template_kwargs["available_cli_tools"] = instance["available_cli_tools"]
+    agent.run(instance["problem_statement"], **template_kwargs)
 
 
 if __name__ == "__main__":

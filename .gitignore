@@ -36,6 +36,7 @@ hf_cache/
 # Experiment and evaluation outputs are run artifacts.
 experiments/
 evals/
+logs/
 
 # Docker image pull logs are local state; manifests stay tracked.
 docker/pulls/
@@ -49,6 +50,13 @@ tools/repo_graph/source/SWE-agent/tests/test_data/trajectories/
 
 # Scratch space.
 playground/
+
+# Local upstream clones — `git clone` per tools/README.md; do not vendor into this repo.
+tools/aider_repomap/source/
+tools/serena/source/
+tools/codebase_memory_mcp/source/
+tools/gitnexus/source/
+tools/**/source.bak.*/
 
 # Nested upstream clone metadata should not become part of this repository.
 **/.git/

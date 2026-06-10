@@ -2,114 +2,121 @@
 
 Use this when the target server cannot reach Docker registries, GitHub, or Hugging Face.
 
-## Local Machine
+On this GPU server, the workspace lives at `/data1/tools-bench`. Legacy offline servers may use `/data/bench` after rsync.
 
-Prepare the repo metadata:
+## Local Machine (has network)
 
-```zsh
-cd /Users/chz/bench
-python /Users/chz/bench/adapters/mini_swe_agent/internal/docker/prepare_server_transfer.py
+Set the source workspace:
+
+```bash
+export BENCH_HOME=/Users/chz/bench   # or wherever the canonical repo lives
+cd "$BENCH_HOME"
+```
+
+Prepare transfer metadata:
+
+```bash
+python adapters/mini_swe_agent/internal/docker/prepare_server_transfer.py
 ```
 
 Prepare Multi-SWE mini offline assets:
 
-```zsh
-cd /Users/chz/bench
-/Users/chz/bench/adapters/mini_swe_agent/bin/multi_swe/prepare-multi-swe-mini-offline.sh
+```bash
+./adapters/mini_swe_agent/bin/multi_swe/prepare-multi-swe-mini-offline.sh
 ```
 
 Sync repo files and benchmark data to the server:
 
-```zsh
-cd /Users/chz/bench
-/Users/chz/bench/adapters/mini_swe_agent/bin/docker/sync-bench-data-to-server.sh \
+```bash
+./adapters/mini_swe_agent/bin/docker/sync-bench-data-to-server.sh \
   user@server \
-  /data/bench
+  /data1/tools-bench
 ```
 
 Relay benchmark images:
 
-```zsh
-/Users/chz/bench/adapters/mini_swe_agent/bin/docker/relay-docker-images-to-server.sh \
+```bash
+./adapters/mini_swe_agent/bin/docker/relay-docker-images-to-server.sh \
   user@server \
-  /Users/chz/bench/docker/manifests/swebench_verified__verified_test_50_ids.images.txt
+  docker/manifests/swebench_verified__verified_test_50_ids.images.txt
 
-ALLOW_LARGE_TRANSFER=1 /Users/chz/bench/adapters/mini_swe_agent/bin/docker/relay-docker-images-to-server.sh \
+ALLOW_LARGE_TRANSFER=1 ./adapters/mini_swe_agent/bin/docker/relay-docker-images-to-server.sh \
   user@server \
-  /Users/chz/bench/docker/manifests/multi_swe_mini__all.images.txt
+  docker/manifests/multi_swe_mini__all.images.txt
 ```
 
-If you want one export archive instead of a direct relay:
+Export one archive instead of direct relay:
 
-```zsh
-cd /Users/chz/bench
-FORCE_OVERWRITE=1 /Users/chz/bench/adapters/mini_swe_agent/bin/docker/save-docker-images-from-list.sh \
-  /Users/chz/bench/docker/manifests/swebench_verified__verified_test_50_ids.images.txt
+```bash
+FORCE_OVERWRITE=1 ./adapters/mini_swe_agent/bin/docker/save-docker-images-from-list.sh \
+  docker/manifests/swebench_verified__verified_test_50_ids.images.txt
 
 rsync -avh --progress \
-  /Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.docker-save.tar.gz \
-  /Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.docker-save.metadata.json \
-  /Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.resolved-images.txt \
-  user@server:/data1/docker/
-```
-
-GPU176 example:
-
-```zsh
-rsync -avh --progress \
-  /Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.docker-save.tar.gz \
-  /Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.docker-save.metadata.json \
-  /Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.resolved-images.txt \
+  docker/exports/swebench_verified__verified_test_50_ids.docker-save.tar.gz \
+  docker/exports/swebench_verified__verified_test_50_ids.docker-save.metadata.json \
+  docker/exports/swebench_verified__verified_test_50_ids.resolved-images.txt \
   root@118.196.65.176:/data1/docker/
 ```
 
-## Server
+## Server (this GPU server)
+
+```bash
+export BENCH_HOME=/data1/tools-bench
+cd "$BENCH_HOME"
+conda activate repomem
+source adapters/mini_swe_agent/config/secrets.env
+```
 
 Verify the offline dataset cache:
 
-```zsh
-cd /data/bench
-conda activate repomem
-python /data/bench/adapters/mini_swe_agent/internal/multi_swe/verify_offline_datasets.py
+```bash
+python adapters/mini_swe_agent/internal/multi_swe/verify_offline_datasets.py
 ```
 
 Verify the Multi-SWE evaluator config:
 
-```zsh
+```bash
 python - <<'PY'
 import json
 from pathlib import Path
-path = Path('/data/bench/evals/multi_swe_mini/mini_swe_agent/default/config.json')
+path = Path("/data1/tools-bench/evals/multi_swe_mini/mini_swe_agent/default/config.json")
 config = json.loads(path.read_text())
-print(config['need_clone'])
-print(config['repo_dir'])
+print(config["need_clone"])
+print(config["repo_dir"])
 PY
 ```
 
-Run SWE-bench Verified:
+### Run SWE-bench Verified (platform)
 
-```zsh
-cd /data/bench
-/data/bench/adapters/mini_swe_agent/bin/run-mini.sh baseline \
-  /data/bench/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt \
-  openai/DeepSeek-V4-Flash
+```bash
+./adapters/mini_swe_agent/bin/run-mini.sh baseline first_10 openai/DeepSeek-V4-Flash
 ```
 
-Run the Multi-SWE evaluator:
+### Run SWE-bench Verified (native)
 
-```zsh
-cd /data/bench
-/data/bench/adapters/mini_swe_agent/bin/multi_swe/run-multi-swe-mini-eval.sh
+```bash
+mini-extra swebench \
+  --subset "$BENCH_HOME/datasets/benchmarks/swebench_verified/full" \
+  --split test \
+  --slice 0:10 \
+  -o /data1/experiments/my_run \
+  -m openai/DeepSeek-V4-Flash
+```
+
+### Run Multi-SWE evaluator
+
+```bash
+./adapters/mini_swe_agent/bin/multi_swe/run-multi-swe-mini-eval.sh
 ```
 
 ## Notes
 
-- To import a packaged SWE-bench export, run:
+Import a packaged SWE-bench export:
 
-```zsh
+```bash
 gzip -dc /data1/docker/swebench_verified__verified_test_50_ids.docker-save.tar.gz | docker load
 ```
 
-- SWE-bench Verified does not need a local repo cache unless you are using a host-side tool such as LocAgent.
-- Multi-SWE mini offline mode does need a repo cache under `/data/bench/datasets/repos/cache/repos/multi-swe`.
-- For full image lists, expect large disk and transfer costs. Start with smoke or 10/50 slices on shared infrastructure.
+- SWE-bench Verified does not need a local repo cache unless using a host-side tool such as LocAgent.
+- Multi-SWE mini offline mode needs a repo cache under `$BENCH_HOME/datasets/repos/cache/repos/multi-swe`.
+- For full image lists, expect large disk and transfer costs. Start with smoke or 10/50 slices.

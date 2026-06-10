@@ -17,6 +17,10 @@
     "tool": "swebench-harness",
     "status": "not_configured"
   },
+  "slices": {
+    "verified_mini": "datasets/benchmarks/swebench_verified/slices/verified_mini.json",
+    "verified_smoke": "datasets/benchmarks/swebench_verified/slices/verified_smoke.json"
+  },
   "id_lists": {
     "all": "datasets/benchmarks/swebench_verified/ids/verified_test_ids.txt",
     "first_10": "datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt",

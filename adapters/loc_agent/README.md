@@ -1,10 +1,10 @@
 # LocAgent Compatibility Adapter
 
-LocAgent is now a tool, not a patch-generating agent. The canonical paths are:
+LocAgent is a tool, not a patch-generating agent. The canonical paths are:
 
 ```text
-/Users/chz/bench/tools/loc_agent/source
-/Users/chz/bench/adapters/tools/loc_agent
+$BENCH_HOME/tools/loc_agent/source
+$BENCH_HOME/adapters/tools/loc_agent
 ```
 
-This directory only keeps old commands working.
+This directory only keeps old commands working. See [../tools/loc_agent/README.md](../tools/loc_agent/README.md) for current usage.

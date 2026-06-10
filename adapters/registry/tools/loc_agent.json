@@ -7,6 +7,7 @@
   "cli_name": "locagent",
   "host_entrypoint": "adapters/tools/loc_agent/bin/locagent",
   "supported_benchmarks": ["swebench_verified"],
+  "supported_languages": ["python"],
   "modes": ["available_cli"],
   "default_model": "openai/DeepSeek-V4-Flash",
   "env_file": "adapters/tools/loc_agent/config/.env",
@@ -15,5 +16,6 @@
     "locagent locate --format markdown",
     "locagent locate --format json"
   ],
-  "description": "Localization hint CLI for SWE-bench instances."
+  "description": "Localization hint CLI for SWE-bench instances.",
+  "agent_instructions": "adapters/tools/loc_agent/agent_instructions.md"
 }

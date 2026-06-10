@@ -1,0 +1,18 @@
+{
+  "id": "verified_mini",
+  "name": "SWE-bench Verified-mini",
+  "description": "50-instance subset on this server; IDs match pre-pulled Docker images (django + sphinx).",
+  "benchctl_id_list": "mini_50",
+  "ids_file": "datasets/benchmarks/swebench_verified/ids/verified_mini_50_ids.txt",
+  "docker_manifest": "docker/manifests/swebench_verified__verified_mini_50_ids.images.txt",
+  "instance_count": 50,
+  "repos": {
+    "django": 25,
+    "sphinx-doc": 25
+  },
+  "run_ids": {
+    "baseline": "verified_mini_50_baseline",
+    "repograph": "verified_mini_50_repograph",
+    "locagent": "verified_mini_50_locagent"
+  }
+}

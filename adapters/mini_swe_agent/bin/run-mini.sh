@@ -15,14 +15,15 @@ Preferred:
 
 Legacy shortcuts:
   run-mini.sh baseline  <id_list_or_path> [model]
-  run-mini.sh tools     <id_list_or_path> [model]     # TOOLS=loc_agent|repo_graph|loc_agent,repo_graph
+  run-mini.sh tools     <id_list_or_path> [model]     #   TOOLS=loc_agent|repo_graph|loc_agent,repo_graph
+  run-mini.sh tools     ...   # WORKERS=N (default 1) for parallel instances
   run-mini.sh parallel  <id_list_or_path> [workers] [model]
   run-mini.sh full      [workers] [model]
   run-mini.sh slice     [slice] [workers] [model]   # default slice 0:5
   run-mini.sh single    <instance_id> [model]
 
 Environment:
-  RUN_ID, TRY, STEP_LIMIT, WALL_TIME_LIMIT_SECONDS, MODEL_TIMEOUT, REDO_FAILED=1, LOCAGENT_REFRESH=1
+  RUN_ID, TRY, WORKERS, STEP_LIMIT, WALL_TIME_LIMIT_SECONDS, MODEL_TIMEOUT, REDO_FAILED=1, LOCAGENT_REFRESH=1
 EOF
 }
 
@@ -43,6 +44,7 @@ run_benchctl() {
   args+=("$@")
   [[ -n "${RUN_ID:-}" ]] && args+=(--run-id "$RUN_ID")
   [[ -n "${TRY:-}" ]] && args+=(--try "$TRY")
+  [[ -n "${WORKERS:-}" ]] && args+=(--workers "$WORKERS")
   [[ -n "${STEP_LIMIT:-}" ]] && args+=(--step-limit "$STEP_LIMIT")
   [[ -n "${WALL_TIME_LIMIT_SECONDS:-}" ]] && args+=(--wall-time-limit-seconds "$WALL_TIME_LIMIT_SECONDS")
   [[ -n "${MODEL_TIMEOUT:-}" ]] && args+=(--model-timeout "$MODEL_TIMEOUT")

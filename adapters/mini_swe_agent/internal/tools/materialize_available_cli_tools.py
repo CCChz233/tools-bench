@@ -18,6 +18,35 @@ def slug(value: str) -> str:
     return "".join(ch if ch.isalnum() or ch in "._-" else "_" for ch in value).strip("_")
 
 
+def load_registry_tool(tool_id: str) -> dict[str, object]:
+    path = BENCH_HOME / "adapters" / "registry" / "tools" / f"{tool_id}.json"
+    if not path.exists():
+        raise SystemExit(f"missing registry tool: {path}")
+    return json.loads(path.read_text())
+
+
+def resolve_agent_instructions_path(tool_id: str, registry: dict[str, object]) -> Path:
+    rel = str(registry.get("agent_instructions") or f"adapters/tools/{tool_id}/agent_instructions.md")
+    path = (BENCH_HOME / rel).expanduser().resolve()
+    if not path.exists():
+        raise SystemExit(f"missing agent instructions for {tool_id}: {path}")
+    return path
+
+
+def load_agent_instructions(tool_id: str) -> tuple[str, Path]:
+    registry = load_registry_tool(tool_id)
+    path = resolve_agent_instructions_path(tool_id, registry)
+    return path.read_text().strip(), path
+
+
+def attach_agent_instructions(tool: dict[str, object]) -> None:
+    tool_id = str(tool["id"])
+    text, path = load_agent_instructions(tool_id)
+    tool["agent_instructions"] = text
+    tool["agent_instructions_path"] = str(path)
+    tool["instruction"] = text.splitlines()[0] if text else tool.get("instruction", "")
+
+
 def tool_defs() -> dict[str, dict[str, object]]:
     return {
         "loc_agent": {
@@ -243,22 +272,18 @@ def materialize_repo_graph(definition: dict[str, object], runtime_dir: Path) -> 
     }
 
 
-def render_available_cli_instructions(tools: list[dict[str, object]]) -> str:
-    lines = [
-        "",
-        "<available_cli_tools>",
-        "Optional CLI tools are available in this environment.",
-    ]
-    for tool in tools:
-        lines.append(f"- {tool['name']} (`{tool['cli_name']}`): {tool['instruction']}")
-    lines.extend(
-        [
-            "Use tool outputs as hints only; verify them against the repository before editing.",
-            "</available_cli_tools>",
-            "",
-        ]
-    )
-    return "\n".join(lines)
+def render_available_cli_tools_content(tools: list[dict[str, object]]) -> str:
+    """Markdown body injected into swebench_tools.yaml via {{ available_cli_tools }}."""
+    if not tools:
+        return ""
+    lines: list[str] = []
+    for index, tool in enumerate(tools):
+        if index:
+            lines.append("")
+        lines.append(f"### {tool['name']} (`{tool['cli_name']}`)")
+        lines.append("")
+        lines.append(str(tool.get("agent_instructions") or tool.get("instruction") or "").strip())
+    return "\n".join(lines).strip() + "\n"
 
 
 def write_config(path: Path, runtime_dir: Path, tools: list[dict[str, object]]) -> None:
@@ -330,10 +355,13 @@ def main() -> None:
         elif tool_id == "repo_graph":
             tools.append(materialize_repo_graph(definition, runtime_dir))
 
-    instructions = render_available_cli_instructions(tools)
+    for tool in tools:
+        attach_agent_instructions(tool)
+
+    available_cli_tools = render_available_cli_tools_content(tools)
     instructions_path = Path(args.instructions_path).expanduser().resolve()
     instructions_path.parent.mkdir(parents=True, exist_ok=True)
-    instructions_path.write_text(instructions)
+    instructions_path.write_text(available_cli_tools)
 
     config_path = Path(args.config_path).expanduser().resolve()
     write_config(config_path, runtime_dir, tools)
@@ -347,6 +375,7 @@ def main() -> None:
         "split": args.split,
         "tool_model": args.tool_model,
         "tools": tools,
+        "available_cli_tools": available_cli_tools,
         "runtime_dir": str(runtime_dir),
         "config_path": str(config_path),
         "instructions_path": str(instructions_path),

@@ -1,0 +1,14 @@
+{
+  "id": "verified_smoke",
+  "name": "SWE-bench Verified smoke (10)",
+  "description": "First 10 instances from the official test split (astropy-only); quick prompt / wiring checks.",
+  "benchctl_id_list": "first_10",
+  "ids_file": "datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt",
+  "docker_manifest": null,
+  "instance_count": 10,
+  "run_ids": {
+    "baseline": "verified_10_baseline",
+    "repograph": "verified_10_repograph",
+    "locagent": "verified_10_locagent"
+  }
+}

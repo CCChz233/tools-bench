@@ -1,0 +1,8 @@
+{
+  "benchmark": "multi_swe_mini",
+  "dataset": "datasets/benchmarks/multi_swe_mini/full/train.jsonl",
+  "id_list": "datasets/benchmarks/multi_swe_mini/ids/multi_swe_mini_local_docker_c_go_ids.txt",
+  "image_list": "docker/manifests/multi_swe_mini__multi_swe_mini_local_docker_c_go_ids.images.txt",
+  "image_count": 100,
+  "generated_at": "2026-06-10T02:57:24.558803+00:00"
+}

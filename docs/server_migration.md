@@ -1,199 +1,154 @@
 # Bench Server Migration
 
-Use this after the directory reorganization.
+Use this after the directory reorganization or when moving assets to a new server.
 
-This document covers both:
+Covers both:
 
 - a server that can still reach the network
-- a server that is fully offline and must receive images and caches from the local machine
+- a server that is fully offline and must receive images and caches from a connected machine
+
+## Known Deployments
+
+| Machine | `BENCH_HOME` |
+|---------|--------------|
+| Dev laptop | `/Users/chz/bench` |
+| GPU server (this) | `/data1/tools-bench` |
+| Offline server (legacy) | `/data/bench` |
 
 ## Local Assets
 
 Canonical datasets:
 
 ```text
-/Users/chz/bench/datasets/benchmarks/swebench_verified/full/test.jsonl
-/Users/chz/bench/datasets/benchmarks/multi_swe_mini/full/train.jsonl
+$BENCH_HOME/datasets/benchmarks/swebench_verified/full/test.jsonl
+$BENCH_HOME/datasets/benchmarks/multi_swe_mini/full/train.jsonl
 ```
 
 Dataset cache:
 
 ```text
-/Users/chz/bench/datasets/benchmarks/cache/hf
+$BENCH_HOME/datasets/benchmarks/cache/hf
 ```
 
 Repository cache for offline Multi-SWE:
 
 ```text
-/Users/chz/bench/datasets/repos/cache/repos/multi-swe
+$BENCH_HOME/datasets/repos/cache/repos/multi-swe
 ```
 
 Docker manifests:
 
 ```text
-/Users/chz/bench/docker/manifests
+$BENCH_HOME/docker/manifests
 ```
 
-## Choose A Mode
+## Choose a Mode
 
-Use the online path when the server can still pull Docker images and clone repos.
+**Online path** — server can pull Docker images and clone repos.
 
-Use the offline path when:
-
-- Docker pulls are blocked
-- GitHub is blocked
-- you want deterministic, prewarmed benchmark assets
+**Offline path** — Docker pulls, GitHub, or HF are blocked; prewarm assets locally and sync.
 
 ## Local Preparation
 
-### Shared step: transfer metadata
+### Transfer metadata
 
-```zsh
-cd /Users/chz/bench
-python /Users/chz/bench/adapters/mini_swe_agent/internal/docker/prepare_server_transfer.py
+```bash
+export BENCH_HOME=/Users/chz/bench
+cd "$BENCH_HOME"
+python adapters/mini_swe_agent/internal/docker/prepare_server_transfer.py
 ```
 
 ### Multi-SWE offline assets
 
-If the target server has no network, prepare the Multi-SWE offline assets locally first:
-
-```zsh
-cd /Users/chz/bench
-/Users/chz/bench/adapters/mini_swe_agent/bin/multi_swe/prepare-multi-swe-mini-offline.sh
+```bash
+./adapters/mini_swe_agent/bin/multi_swe/prepare-multi-swe-mini-offline.sh
 ```
 
-For a smaller offline subset:
+Smaller subset:
 
-```zsh
-cd /Users/chz/bench
-/Users/chz/bench/adapters/mini_swe_agent/bin/multi_swe/prepare-multi-swe-mini-offline.sh \
-  /Users/chz/bench/datasets/benchmarks/multi_swe_mini/ids/multi_swe_mini_smoke_1_ids.txt
+```bash
+./adapters/mini_swe_agent/bin/multi_swe/prepare-multi-swe-mini-offline.sh \
+  datasets/benchmarks/multi_swe_mini/ids/multi_swe_mini_smoke_1_ids.txt
 ```
 
-This downloads the canonical dataset, clones the required repositories into
-`/Users/chz/bench/datasets/repos/cache/repos/multi-swe`, writes a Docker image
-manifest, and rewrites the local Multi-SWE eval config with `need_clone=false`.
+This downloads the canonical dataset, clones required repositories into `datasets/repos/cache/repos/multi-swe`, writes a Docker image manifest, and rewrites the Multi-SWE eval config with `need_clone=false`.
 
-### SWE-bench image relay inputs
+### SWE-bench image lists
 
-For SWE-bench Verified, choose the exact image list you want to move:
+| Slice | Manifest |
+|-------|----------|
+| smoke 10 | `docker/manifests/swebench_verified__verified_test_10_ids.images.txt` |
+| verified 50 | `docker/manifests/swebench_verified__verified_test_50_ids.images.txt` |
+| all 500 | `docker/manifests/swebench_verified__all.images.txt` |
 
-- smoke 10: `/Users/chz/bench/docker/manifests/swebench_verified__verified_test_10_ids.images.txt`
-- verified 50: `/Users/chz/bench/docker/manifests/swebench_verified__verified_test_50_ids.images.txt`
-- all 500: `/Users/chz/bench/docker/manifests/swebench_verified__all.images.txt`
+### Multi-SWE image lists
 
-### Multi-SWE image relay inputs
+| Slice | Manifest |
+|-------|----------|
+| smoke 1 | `docker/manifests/multi_swe_mini__multi_swe_mini_smoke_1_ids.images.txt` |
+| all 400 | `docker/manifests/multi_swe_mini__all.images.txt` |
 
-- smoke 1: `/Users/chz/bench/docker/manifests/multi_swe_mini__multi_swe_mini_smoke_1_ids.images.txt`
-- all 400: `/Users/chz/bench/docker/manifests/multi_swe_mini__all.images.txt`
+## Sync to Server
 
-## Sync To Server
-
-```zsh
-cd /Users/chz/bench
-/Users/chz/bench/adapters/mini_swe_agent/bin/docker/sync-bench-data-to-server.sh \
+```bash
+./adapters/mini_swe_agent/bin/docker/sync-bench-data-to-server.sh \
   user@server \
-  /data/bench
+  /data1/tools-bench
 ```
 
-Use `--canonical-only` only when the server will rebuild or redownload caches itself:
-
-```zsh
-cd /Users/chz/bench
-/Users/chz/bench/adapters/mini_swe_agent/bin/docker/sync-bench-data-to-server.sh \
-  user@server \
-  /data/bench \
-  --canonical-only
-```
+Use `--canonical-only` when the server will rebuild or redownload caches itself.
 
 ## Docker Images
 
 ### Online server: pull on the server
 
-SWE-bench Verified smoke 10:
-
-```zsh
-/data/bench/adapters/mini_swe_agent/bin/docker/pull-docker-images-from-list.sh \
-  /data/bench/docker/manifests/swebench_verified__verified_test_10_ids.images.txt
+```bash
+"$BENCH_HOME/adapters/mini_swe_agent/bin/docker/pull-docker-images-from-list.sh" \
+  "$BENCH_HOME/docker/manifests/swebench_verified__verified_test_10_ids.images.txt"
 ```
 
 Large lists require an explicit guard:
 
-```zsh
-ALLOW_LARGE_PULL=1 /data/bench/adapters/mini_swe_agent/bin/docker/pull-docker-images-from-list.sh \
-  /data/bench/docker/manifests/swebench_verified__all.images.txt
+```bash
+ALLOW_LARGE_PULL=1 "$BENCH_HOME/adapters/mini_swe_agent/bin/docker/pull-docker-images-from-list.sh" \
+  "$BENCH_HOME/docker/manifests/swebench_verified__all.images.txt"
 ```
 
-Multi-SWE mini all:
+### Offline server: relay from local machine
 
-```zsh
-ALLOW_LARGE_PULL=1 /data/bench/adapters/mini_swe_agent/bin/docker/pull-docker-images-from-list.sh \
-  /data/bench/docker/manifests/multi_swe_mini__all.images.txt
-```
-
-### Offline server: relay from the local machine
-
-SWE-bench Verified verified 50:
-
-```zsh
-/Users/chz/bench/adapters/mini_swe_agent/bin/docker/relay-docker-images-to-server.sh \
+```bash
+"$BENCH_HOME/adapters/mini_swe_agent/bin/docker/relay-docker-images-to-server.sh" \
   user@server \
-  /Users/chz/bench/docker/manifests/swebench_verified__verified_test_50_ids.images.txt
+  docker/manifests/swebench_verified__verified_test_50_ids.images.txt
 ```
 
-Multi-SWE mini all:
+### Offline server: export one archive
 
-```zsh
-ALLOW_LARGE_TRANSFER=1 /Users/chz/bench/adapters/mini_swe_agent/bin/docker/relay-docker-images-to-server.sh \
-  user@server \
-  /Users/chz/bench/docker/manifests/multi_swe_mini__all.images.txt
+```bash
+FORCE_OVERWRITE=1 "$BENCH_HOME/adapters/mini_swe_agent/bin/docker/save-docker-images-from-list.sh" \
+  docker/manifests/swebench_verified__verified_test_50_ids.images.txt
 ```
 
-### Offline server: export one archive, then copy it
+Produces under `docker/exports/`:
 
-Use this path when you want one reproducible tarball instead of relaying each image directly into the remote Docker daemon.
+- `swebench_verified__verified_test_50_ids.docker-save.tar.gz`
+- `swebench_verified__verified_test_50_ids.docker-save.metadata.json`
+- `swebench_verified__verified_test_50_ids.resolved-images.txt`
 
-Create the archive locally:
+Copy to server:
 
-```zsh
-cd /Users/chz/bench
-FORCE_OVERWRITE=1 /Users/chz/bench/adapters/mini_swe_agent/bin/docker/save-docker-images-from-list.sh \
-  /Users/chz/bench/docker/manifests/swebench_verified__verified_test_50_ids.images.txt
-```
-
-This writes:
-
-- `/Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.docker-save.tar.gz`
-- `/Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.docker-save.metadata.json`
-- `/Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.resolved-images.txt`
-
-Copy the files to the server:
-
-```zsh
+```bash
 rsync -avh --progress \
-  /Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.docker-save.tar.gz \
-  /Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.docker-save.metadata.json \
-  /Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.resolved-images.txt \
-  user@server:/data1/docker/
-```
-
-Load the archive on the server:
-
-```zsh
-gzip -dc /data1/docker/swebench_verified__verified_test_50_ids.docker-save.tar.gz | docker load
-```
-
-GPU176 example:
-
-```zsh
-rsync -avh --progress \
-  /Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.docker-save.tar.gz \
-  /Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.docker-save.metadata.json \
-  /Users/chz/bench/docker/exports/swebench_verified__verified_test_50_ids.resolved-images.txt \
+  docker/exports/swebench_verified__verified_test_50_ids.docker-save.tar.gz \
+  docker/exports/swebench_verified__verified_test_50_ids.docker-save.metadata.json \
+  docker/exports/swebench_verified__verified_test_50_ids.resolved-images.txt \
   root@118.196.65.176:/data1/docker/
+```
 
-ssh root@118.196.65.176 \
-  "sha256sum /data1/docker/swebench_verified__verified_test_50_ids.docker-save.tar.gz"
+Load on server:
+
+```bash
+gzip -dc /data1/docker/swebench_verified__verified_test_50_ids.docker-save.tar.gz | docker load
 ```
 
 Expected SHA256 for the current verified-50 archive:
@@ -202,49 +157,61 @@ Expected SHA256 for the current verified-50 archive:
 38e5925ac8bd29679a0fcb7cc38af7b26fda055cf11e562cf19425c69db9b56e
 ```
 
-## Verify On Server
+## Verify on Server
 
-```zsh
-cd /data/bench
+```bash
+export BENCH_HOME=/data1/tools-bench
+cd "$BENCH_HOME"
 conda activate repomem
-python /data/bench/adapters/mini_swe_agent/internal/multi_swe/verify_offline_datasets.py
+
+python adapters/mini_swe_agent/internal/multi_swe/verify_offline_datasets.py
 ```
 
-Confirm the Multi-SWE eval config is offline-safe:
+Confirm Multi-SWE eval config:
 
-```zsh
+```bash
 python - <<'PY'
 import json
 from pathlib import Path
-path = Path('/data/bench/evals/multi_swe_mini/mini_swe_agent/default/config.json')
+path = Path("/data1/tools-bench/evals/multi_swe_mini/mini_swe_agent/default/config.json")
 config = json.loads(path.read_text())
-print(config['need_clone'])
-print(config['repo_dir'])
+print(config["need_clone"])
+print(config["repo_dir"])
 PY
 ```
 
-Expected output:
+Expected:
 
 ```text
 False
-/data/bench/datasets/repos/cache/repos/multi-swe
+/data1/tools-bench/datasets/repos/cache/repos/multi-swe
 ```
 
-## Run On Server
+## Run on Server
 
-SWE-bench Verified baseline smoke 10:
+SWE-bench Verified baseline (platform):
 
-```zsh
-cd /data/bench
-RUN_ID=server_verified_10 \
-/data/bench/adapters/mini_swe_agent/bin/run-mini.sh baseline \
-  /data/bench/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt \
-  openai/DeepSeek-V4-Flash
+```bash
+export BENCH_HOME=/data1/tools-bench
+cd "$BENCH_HOME"
+source adapters/mini_swe_agent/config/secrets.env
+
+RUN_ID=server_verified_10 ./adapters/mini_swe_agent/bin/run-mini.sh baseline first_10 openai/DeepSeek-V4-Flash
+```
+
+SWE-bench Verified (native):
+
+```bash
+mini-extra swebench \
+  --subset "$BENCH_HOME/datasets/benchmarks/swebench_verified/full" \
+  --split test \
+  --slice 0:10 \
+  -o /data1/experiments/server_run \
+  -m openai/DeepSeek-V4-Flash
 ```
 
 Multi-SWE evaluator:
 
-```zsh
-cd /data/bench
-/data/bench/adapters/mini_swe_agent/bin/multi_swe/run-multi-swe-mini-eval.sh
+```bash
+./adapters/mini_swe_agent/bin/multi_swe/run-multi-swe-mini-eval.sh
 ```

@@ -8,11 +8,13 @@
   "cli_name": "repograph",
   "host_entrypoint": "adapters/tools/repo_graph/bin/repograph",
   "supported_benchmarks": ["swebench_verified"],
+  "supported_languages": ["python"],
   "modes": ["available_cli"],
   "runtime_commands": [
     "repograph search <term>",
     "repograph search <term> --format json",
     "search_repo <term>"
   ],
-  "description": "Repository definition/reference search CLI exposed to mini-SWE-agent in available_cli mode."
+  "description": "Repository definition/reference search CLI exposed to mini-SWE-agent in available_cli mode.",
+  "agent_instructions": "adapters/tools/repo_graph/agent_instructions.md"
 }

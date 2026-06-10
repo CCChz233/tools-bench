@@ -1,5 +1,7 @@
 # mini-SWE-agent Adapter Scripts
 
+Set `BENCH_HOME` before running (default in `run-mini.sh`: `$HOME/bench`; this server: `/data1/tools-bench`).
+
 ## You run these
 
 | Script | Purpose |
@@ -25,3 +27,7 @@ Python helpers live under `../internal/`:
 - `internal/docker/` — image manifests and transfer manifests
 
 Profiles (run defaults) live in `../profiles/`.
+
+## Native CLI (no adapter)
+
+For direct mini-SWE-agent usage, use `mini-extra swebench` instead of these scripts. See [../../../docs/native_mini_swe_agent.md](../../../docs/native_mini_swe_agent.md).

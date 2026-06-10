@@ -215,7 +215,7 @@ def main() -> None:
     run.add_argument("--from-experiment", help="Rerun from an existing experiment.json path")
     run.add_argument("--redo-failed", action="store_true", help="Skip only Submitted instances")
     run.add_argument("--locagent-refresh", action="store_true", help="Force LocAgent cache refresh (tools profile)")
-    run.add_argument("--workers", type=int, help="Parallel worker count (parallel profile)")
+    run.add_argument("--workers", type=int, help="Parallel instance workers (tools profile or parallel profile)")
     run.add_argument("--slice", help="Dataset slice for parallel runner, e.g. 0:5")
     run.add_argument("--instance-filter", help="Single instance id for single runner")
 

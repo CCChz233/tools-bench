@@ -133,6 +133,9 @@ def process_instance(
     (instance_dir / f"{instance_id}.traj.json").unlink(missing_ok=True)
     model = get_model(config=config.get("model", {}))
     task = instance["problem_statement"]
+    template_kwargs = {}
+    if instance.get("available_cli_tools"):
+        template_kwargs["available_cli_tools"] = instance["available_cli_tools"]
 
     progress_manager.on_instance_start(instance_id)
     progress_manager.update_instance_status(instance_id, "Pulling/starting environment")
@@ -151,7 +154,7 @@ def process_instance(
             instance_id=instance_id,
             **config.get("agent", {}),
         )
-        info = agent.run(task)
+        info = agent.run(task, **template_kwargs)
         exit_status = info.get("exit_status")
         result = info.get("submission")
     except Exception as e:

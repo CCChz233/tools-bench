@@ -13,35 +13,38 @@ experiments/   raw trajectories, logs, and generated patches
 evals/         official evaluator inputs, outputs, and reports
 ```
 
-Current agents:
+## Quick Start
 
-- `mini_swe_agent`: repair baseline for SWE-bench Verified.
-- `my_agent`: local placeholder scaffold.
+Set the workspace root once per shell:
 
-Current tools:
-
-- `loc_agent`: optional localization CLI for mini-SWE-agent in `available_cli` mode.
-- `repo_graph`: optional repository search CLI for mini-SWE-agent in `available_cli` mode.
-
-Current benchmarks:
-
-- `swebench_verified`: ready locally.
-- `multi_swe_mini`: dataset, repo prefetch, offline prep, and evaluator wiring are present; end-to-end repair-agent experiments are still being expanded.
-
-Docs:
-
-- [Workspace layout](/Users/chz/bench/docs/file_layout.md)
-- [Platform overview](/Users/chz/bench/docs/project_platform.md)
-- [SWE-bench Verified runbook](/Users/chz/bench/docs/swebench_runbook.md)
-- [Multi-SWE mini runbook](/Users/chz/bench/docs/multi_swe_bench_runbook.md)
-- [Server and offline runbook](/Users/chz/bench/docs/server_migration.md)
-
-mini-SWE-agent canonical entrypoint (`benchctl`):
-
-```zsh
-cd /Users/chz/bench
+```bash
+export BENCH_HOME=/data1/tools-bench   # this server; see docs/README.md for other machines
+cd "$BENCH_HOME"
 conda activate repomem
+source adapters/mini_swe_agent/config/secrets.env
+```
 
+### Option A: Native mini-SWE-agent (direct CLI)
+
+Use this for quick smoke tests and debugging. Output goes to any directory you choose with `-o`.
+
+```bash
+mini-extra swebench \
+  --subset "$BENCH_HOME/datasets/benchmarks/swebench_verified/full" \
+  --split test \
+  --slice 0:10 \
+  -o /data1/experiments/my_run \
+  -m openai/DeepSeek-V4-Flash \
+  -w 1
+```
+
+See [docs/native_mini_swe_agent.md](docs/native_mini_swe_agent.md).
+
+### Option B: Platform runner (`benchctl`)
+
+Use this for tracked experiments with registry metadata, profiles, and normalized eval outputs.
+
+```bash
 python adapters/mini_swe_agent/bin/benchctl.py run \
   --profile swebench_verified_baseline \
   --id-list first_10 \
@@ -49,50 +52,80 @@ python adapters/mini_swe_agent/bin/benchctl.py run \
   --try 1
 ```
 
-mini-SWE-agent with available CLI tools:
-
-```zsh
-python adapters/mini_swe_agent/bin/benchctl.py run \
-  --profile swebench_verified_tools \
-  --toolset loc_agent_available_cli \
-  --id-list first_10 \
-  --model openai/DeepSeek-V4-Flash
-```
-
 Shortcut wrapper:
 
-```zsh
+```bash
 ./adapters/mini_swe_agent/bin/run-mini.sh baseline first_10 openai/DeepSeek-V4-Flash
-TOOLS=repo_graph ./adapters/mini_swe_agent/bin/run-mini.sh tools first_10 openai/DeepSeek-V4-Flash
 ```
 
-LocAgent tool entrypoints:
+See [docs/swebench_runbook.md](docs/swebench_runbook.md).
 
-```zsh
-/Users/chz/bench/adapters/tools/loc_agent/swebench_verified/prepare-indexes.sh \
-  /Users/chz/bench/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt
+## Current Components
 
-/Users/chz/bench/adapters/tools/loc_agent/bin/locagent locate \
+**Agents**
+
+- `mini_swe_agent`: repair baseline for SWE-bench Verified.
+- `my_agent`: local placeholder scaffold.
+
+**Tools** (upstream under `tools/<id>/source/`; see [tools/README.md](tools/README.md))
+
+| Tool | Languages (today) | Benchmarks | Adapter |
+|------|-----------------|------------|---------|
+| `aider_repomap` | Python (planned) | Verified (planned) | upstream only |
+| `repo_graph` | **Python only** | **Verified only** | ✅ |
+| `loc_agent` | **Python only** | **Verified only** | ✅ |
+| `serena` | multi (TBD) | TBD | upstream only |
+| `codebase_memory_mcp` | multi (TBD) | TBD | upstream only |
+| `gitnexus` | multi (TBD) | TBD | upstream only |
+
+**Multi-SWE mini:** agent baseline only — structure tools are **not** supported. See [docs/paper_baseline_comparison.md](docs/paper_baseline_comparison.md#语言与-benchmark-支持必读).
+
+**Benchmarks**
+
+- `swebench_verified`: ready locally (500 test rows).
+- `multi_swe_mini`: dataset, repo prefetch, offline prep, and evaluator wiring are present; end-to-end repair-agent experiments are still being expanded.
+
+## Documentation
+
+| Doc | Purpose |
+|-----|---------|
+| [docs/README.md](docs/README.md) | Doc index and `$BENCH_HOME` setup |
+| [docs/file_layout.md](docs/file_layout.md) | Directory layout and important paths |
+| [docs/project_platform.md](docs/project_platform.md) | Platform model: agent × benchmark × model |
+| [docs/native_mini_swe_agent.md](docs/native_mini_swe_agent.md) | Native `mini-extra swebench` usage |
+| [docs/swebench_runbook.md](docs/swebench_runbook.md) | SWE-bench Verified via `benchctl` |
+| [docs/multi_swe_bench_runbook.md](docs/multi_swe_bench_runbook.md) | Multi-SWE mini prep and eval |
+| [docs/server_migration.md](docs/server_migration.md) | Move assets to a remote server |
+| [docs/offline_server_runbook.md](docs/offline_server_runbook.md) | Fully offline server workflow |
+
+## Tool Entrypoints
+
+LocAgent:
+
+```bash
+"$BENCH_HOME/adapters/tools/loc_agent/swebench_verified/prepare-indexes.sh" \
+  "$BENCH_HOME/datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt"
+
+"$BENCH_HOME/adapters/tools/loc_agent/bin/locagent" locate \
   --instance-id astropy__astropy-13033 \
   --format markdown
 ```
 
-RepoGraph tool entrypoints:
+RepoGraph (via mini-SWE-agent tools profile):
 
-```zsh
-/Users/chz/bench/adapters/tools/repo_graph/bin/repograph search <term> \
-  --repo /path/to/repo
+```bash
+TOOLS=repo_graph ./adapters/mini_swe_agent/bin/run-mini.sh tools first_10 openai/DeepSeek-V4-Flash
 ```
 
 Multi-SWE mini offline preparation:
 
-```zsh
-/Users/chz/bench/adapters/mini_swe_agent/bin/multi_swe/prepare-multi-swe-mini-offline.sh
+```bash
+./adapters/mini_swe_agent/bin/multi_swe/prepare-multi-swe-mini-offline.sh
 ```
 
-SWE-bench Verified export as one Docker archive:
+SWE-bench Verified Docker export:
 
-```zsh
-FORCE_OVERWRITE=1 /Users/chz/bench/adapters/mini_swe_agent/bin/docker/save-docker-images-from-list.sh \
-  /Users/chz/bench/docker/manifests/swebench_verified__verified_test_50_ids.images.txt
+```bash
+FORCE_OVERWRITE=1 ./adapters/mini_swe_agent/bin/docker/save-docker-images-from-list.sh \
+  docker/manifests/swebench_verified__verified_test_50_ids.images.txt
 ```
