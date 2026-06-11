@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import concurrent.futures
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -14,7 +15,7 @@ from typing import Any
 _print_lock = threading.Lock()
 _preds_lock = threading.Lock()
 
-from .paths import agent_home, internal_script
+from .paths import agent_home, bench_home, internal_script
 from .profiles import build_experiment_spec, load_profile, write_experiment_spec
 from .secrets import load_secrets, setup_hf_cache
 
@@ -25,6 +26,18 @@ def _read_ids(path: Path) -> list[str]:
         for line in path.read_text().splitlines()
         if line.strip() and not line.strip().startswith("#")
     ]
+
+
+def _run_ids(spec: dict[str, Any]) -> list[str]:
+    ids = _read_ids(Path(spec["id_list_path"]))
+    instance_filter = spec.get("instance_filter")
+    if not instance_filter:
+        return ids
+    if instance_filter not in ids:
+        raise SystemExit(
+            f"instance_filter={instance_filter} is not present in id list {spec['id_list_path']}"
+        )
+    return [instance_filter]
 
 
 def _docker_image(instance_id: str) -> str:
@@ -45,6 +58,8 @@ def _exit_status(traj_path: Path) -> str | None:
 def _instance_ids_for_summary(spec: dict[str, Any]) -> list[str]:
     run_dir = Path(spec["run_dir"])
     id_path = Path(spec["id_list_path"])
+    if spec.get("instance_filter"):
+        return _run_ids(spec)
     if spec.get("dataset_mode") == "subset" and id_path.exists():
         return _read_ids(id_path)
     trajs = sorted({p.parent.name for p in run_dir.glob("*/*.traj.json")})
@@ -63,6 +78,9 @@ def _should_skip(spec: dict[str, Any], instance_id: str, redo_failed: bool) -> b
 
 
 def _docker_pull(image: str, pull_retries: int) -> bool:
+    if subprocess.run(["docker", "image", "inspect", image], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        _benchctl_log(f"docker image already present: {image}")
+        return True
     if pull_retries <= 0:
         return False
     for attempt in range(1, pull_retries + 1):
@@ -101,8 +119,36 @@ def _mini_config_args(spec: dict[str, Any], extra_config: Path | None = None) ->
     return args
 
 
+def _mini_swe_agent_source_path() -> Path | None:
+    override = os.environ.get("BENCH_MINI_SWE_AGENT_SOURCE")
+    if override:
+        if override.lower() in {"0", "false", "none"}:
+            return None
+        return Path(override).expanduser().resolve()
+    source = bench_home() / "agents" / "mini_swe_agent" / "source" / "src"
+    return source if source.exists() else None
+
+
+def _pythonpath_env(source: Path) -> str:
+    existing = os.environ.get("PYTHONPATH")
+    if existing:
+        return f"PYTHONPATH={source}{os.pathsep}{existing}"
+    return f"PYTHONPATH={source}"
+
+
 def _conda_cmd(spec: dict[str, Any], *args: str) -> list[str]:
-    return ["conda", "run", "--no-capture-output", "-n", spec["conda_env"], *args]
+    base = ["conda", "run", "--no-capture-output", "-n", spec["conda_env"]]
+    if args and args[0] == "mini-extra" and (source := _mini_swe_agent_source_path()):
+        return [
+            *base,
+            "env",
+            _pythonpath_env(source),
+            "python",
+            "-m",
+            "minisweagent.run.utilities.mini_extra",
+            *args[1:],
+        ]
+    return [*base, *args]
 
 
 def _benchctl_log(message: str = "") -> None:
@@ -110,7 +156,25 @@ def _benchctl_log(message: str = "") -> None:
         print(message, flush=True)
 
 
-def _run_mini_subprocess(cmd: list[str], log_path: Path, *, stream_to_tty: bool | None = None) -> int:
+def _format_elapsed(seconds: float) -> str:
+    seconds = max(0, int(seconds))
+    minutes, seconds = divmod(seconds, 60)
+    hours, minutes = divmod(minutes, 60)
+    if hours:
+        return f"{hours:d}h{minutes:02d}m{seconds:02d}s"
+    if minutes:
+        return f"{minutes:d}m{seconds:02d}s"
+    return f"{seconds:d}s"
+
+
+def _run_mini_subprocess(
+    cmd: list[str],
+    log_path: Path,
+    *,
+    stream_to_tty: bool | None = None,
+    progress_label: str | None = None,
+    progress_interval_seconds: int = 30,
+) -> int:
     """Run mini-extra; stream Rich progress to the terminal when interactive."""
     log_path.parent.mkdir(parents=True, exist_ok=True)
     command_line = " ".join(cmd)
@@ -126,12 +190,30 @@ def _run_mini_subprocess(cmd: list[str], log_path: Path, *, stream_to_tty: bool 
 
     with log_path.open("w") as log_file:
         log_file.write(header)
-        proc = subprocess.run(cmd, stdout=log_file, stderr=subprocess.STDOUT, check=False)
+        log_file.flush()
+        proc = subprocess.Popen(cmd, stdout=log_file, stderr=subprocess.STDOUT)
+        start = time.monotonic()
+        while True:
+            try:
+                returncode = proc.wait(timeout=progress_interval_seconds)
+                break
+            except subprocess.TimeoutExpired:
+                if progress_label:
+                    elapsed = _format_elapsed(time.monotonic() - start)
+                    try:
+                        log_size = log_path.stat().st_size
+                    except OSError:
+                        log_size = 0
+                    _benchctl_log(
+                        f"{progress_label} running for {elapsed}; "
+                        f"log: {log_path} ({log_size} bytes)"
+                    )
+        log_file.write(f"exit_code: {returncode}\n")
     if stream_to_tty is False:
-        return proc.returncode
+        return returncode
     if log_path.exists():
         _benchctl_log(log_path.read_text())
-    return proc.returncode
+    return returncode
 
 
 def _run_mini_for_instance(
@@ -143,6 +225,7 @@ def _run_mini_for_instance(
     extra_config: Path | None,
     log_path: Path,
     stream_to_tty: bool | None = None,
+    progress_label: str | None = None,
 ) -> int:
     cmd = [
         *_conda_cmd(
@@ -167,7 +250,12 @@ def _run_mini_for_instance(
             str(out_dir),
         )
     ]
-    return _run_mini_subprocess(cmd, log_path, stream_to_tty=stream_to_tty)
+    return _run_mini_subprocess(
+        cmd,
+        log_path,
+        stream_to_tty=stream_to_tty,
+        progress_label=progress_label,
+    )
 
 
 def _merge_preds_file(dest: Path, partial: dict[str, Any]) -> None:
@@ -211,8 +299,11 @@ def _materialize_tools(spec: dict[str, Any], instance_id: str, out_dir: Path) ->
         path.mkdir(parents=True, exist_ok=True)
 
     cmd = [
-        "python",
-        str(internal_script("tools", "materialize_available_cli_tools.py")),
+        *_conda_cmd(
+            spec,
+            "python",
+            str(internal_script("tools", "materialize_available_cli_tools.py")),
+        ),
         "--instance-id",
         instance_id,
         "--tools",
@@ -262,7 +353,7 @@ def _print_instance_result(instance_id: str, traj_path: Path, preds_path: Path) 
         _benchctl_log(f"pred patch chars: {len(patch)}")
 
 
-def _normalize_tool_predictions(spec: dict[str, Any], out_dir: Path) -> None:
+def _normalize_predictions(spec: dict[str, Any], out_dir: Path) -> None:
     preds = out_dir / "preds.json"
     if not preds.exists():
         return
@@ -333,9 +424,10 @@ def run_parallel_experiment(spec: dict[str, Any]) -> dict[str, Any]:
     if spec.get("instance_filter"):
         cmd.extend(["--filter", f"^{spec['instance_filter']}$"])
 
-    proc = _run_mini_subprocess(cmd, log_path)
+    proc = _run_mini_subprocess(cmd, log_path, progress_label="[benchctl parallel]")
     if proc != 0:
         print(f"mini command returned status {proc}")
+    _normalize_predictions(spec, run_dir)
     return summarize_experiment(spec)
 
 
@@ -380,9 +472,10 @@ def run_single_experiment(spec: dict[str, Any]) -> dict[str, Any]:
             str(traj_out),
         )
     ]
-    proc = _run_mini_subprocess(cmd, log_path)
+    proc = _run_mini_subprocess(cmd, log_path, progress_label=f"[benchctl single] {instance_id}")
     if proc != 0:
         print(f"mini command returned status {proc} for {instance_id}")
+    _normalize_predictions(spec, run_dir)
     return summarize_experiment(spec)
 
 
@@ -406,8 +499,13 @@ def _execute_tools_instance(
     image = _docker_image(instance_id)
     log_path = run_dir / "per-instance-logs" / f"{instance_id}.console.log"
     docker_cfg = spec.get("docker", {})
-    keep_images = bool(docker_cfg.get("keep_images", False))
+    keep_images = bool(docker_cfg.get("keep_images", False)) or os.environ.get("BENCH_KEEP_IMAGES") == "1"
     pull_retries = int(docker_cfg.get("pull_retries", 5))
+
+    _benchctl_log(f"image: {image}")
+    if not _docker_pull(image, pull_retries):
+        _benchctl_log(f"SKIP pull failed after {pull_retries} attempts: {instance_id}")
+        return
 
     _benchctl_log("")
     _benchctl_log(f"=== TOOLS {instance_id} ===")
@@ -421,10 +519,6 @@ def _execute_tools_instance(
     _benchctl_log(f"dataset: {dataset_dir}")
     _benchctl_log(f"log: {log_path}")
 
-    if not _docker_pull(image, pull_retries):
-        _benchctl_log(f"SKIP pull failed after {pull_retries} attempts: {instance_id}")
-        return
-
     mini_out = run_dir / ".worker_out" / instance_id if isolated_output else run_dir
     if isolated_output:
         mini_out.mkdir(parents=True, exist_ok=True)
@@ -437,6 +531,7 @@ def _execute_tools_instance(
         extra_config=extra_config,
         log_path=log_path,
         stream_to_tty=False if isolated_output else None,
+        progress_label=f"[benchctl {index}/{total}] {instance_id}",
     )
 
     if isolated_output:
@@ -461,7 +556,7 @@ def run_tools_experiment(spec: dict[str, Any], *, redo_failed: bool = False) -> 
     for sub in ("datasets", "configs", "tool_outputs", "tool_runtime", "tool_manifests"):
         (run_dir / sub).mkdir(parents=True, exist_ok=True)
 
-    ids = _read_ids(Path(spec["id_list_path"]))
+    ids = _run_ids(spec)
     workers = max(1, int(spec.get("workers", 1)))
     isolated_output = workers > 1
 
@@ -489,6 +584,7 @@ def run_tools_experiment(spec: dict[str, Any], *, redo_failed: bool = False) -> 
     else:
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as executor:
             futures = {executor.submit(run_one, item): item[1] for item in pending}
+            completed = 0
             try:
                 for future in concurrent.futures.as_completed(futures):
                     instance_id = futures[future]
@@ -496,6 +592,8 @@ def run_tools_experiment(spec: dict[str, Any], *, redo_failed: bool = False) -> 
                         future.result()
                     except Exception as exc:
                         _benchctl_log(f"ERROR {instance_id}: {exc}")
+                    completed += 1
+                    _benchctl_log(f"tools progress: {completed}/{total} finished")
             except KeyboardInterrupt:
                 _benchctl_log("Cancelling pending jobs. Press Ctrl+C again to exit immediately.")
                 for future in futures:
@@ -510,7 +608,7 @@ def run_tools_experiment(spec: dict[str, Any], *, redo_failed: bool = False) -> 
                         pass
                 raise
 
-    _normalize_tool_predictions(spec, run_dir)
+    _normalize_predictions(spec, run_dir)
     return summarize_experiment(spec)
 
 
@@ -524,9 +622,9 @@ def run_sequential_experiment(spec: dict[str, Any], *, redo_failed: bool = False
     if spec.get("dataset_mode", "subset") == "subset":
         _prepare_baseline_dataset(spec)
 
-    ids = _read_ids(Path(spec["id_list_path"]))
+    ids = _run_ids(spec)
     docker_cfg = spec.get("docker", {})
-    keep_images = bool(docker_cfg.get("keep_images", False))
+    keep_images = bool(docker_cfg.get("keep_images", False)) or os.environ.get("BENCH_KEEP_IMAGES") == "1"
     pull_retries = int(docker_cfg.get("pull_retries", 5))
 
     _print_run_header(spec, run_dir)
@@ -561,6 +659,7 @@ def run_sequential_experiment(spec: dict[str, Any], *, redo_failed: bool = False
             out_dir=run_dir,
             extra_config=None,
             log_path=log_path,
+            progress_label=f"[benchctl {index}/{total}] {instance_id}",
         )
         _print_instance_result(instance_id, traj_path, run_dir / "preds.json")
 
@@ -570,6 +669,7 @@ def run_sequential_experiment(spec: dict[str, Any], *, redo_failed: bool = False
         if status != 0:
             print(f"mini command returned status {status} for {instance_id}")
 
+    _normalize_predictions(spec, run_dir)
     return summarize_experiment(spec)
 
 
@@ -585,7 +685,7 @@ def run_experiment(spec: dict[str, Any], *, redo_failed: bool = False) -> dict[s
 
 
 def _tidy_run_dir(run_dir: Path) -> None:
-    """Move scattered mini-extra artifacts into logs/ (see docs/experiment_output_layout.md)."""
+    """Move scattered mini-extra artifacts into logs/."""
     logs_dir = run_dir / "logs"
     exit_dir = logs_dir / "exit_statuses"
     exit_dir.mkdir(parents=True, exist_ok=True)
@@ -630,7 +730,7 @@ def _write_run_readme(spec: dict[str, Any], summary: dict[str, Any]) -> None:
         f"- **spec**: `{run_dir / 'experiment.json'}`",
         f"- **eval**: `{spec.get('eval_dir', '')}`",
         "",
-        "Layout: `docs/experiment_output_layout.md`",
+        "Layout: `docs/platform_reference.md`",
         "",
     ]
     (run_dir / "README.md").write_text("\n".join(lines))

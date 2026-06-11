@@ -5,6 +5,8 @@ import json
 import os
 import shutil
 import subprocess
+import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
 
@@ -49,6 +51,20 @@ def attach_agent_instructions(tool: dict[str, object]) -> None:
 
 def tool_defs() -> dict[str, dict[str, object]]:
     return {
+        "aider_repomap": {
+            "name": "Aider RepoMap",
+            "cli_name": "repomap",
+            "host_bin": str(BENCH_HOME / "adapters" / "tools" / "aider_repomap" / "bin" / "repomap"),
+            "source_cli": str(BENCH_HOME / "adapters" / "tools" / "aider_repomap" / "cli" / "repomap_cli.py"),
+            "generator": str(BENCH_HOME / "adapters" / "tools" / "aider_repomap" / "cli" / "generate_map.py"),
+            "source_path": str(BENCH_HOME / "tools" / "aider_repomap" / "source"),
+            "subdir": "aider_repomap",
+            "map_tokens": 2048,
+            "instruction": (
+                "Run `repomap show` or `repomap search <term>` to inspect the "
+                "precomputed Aider repository map."
+            ),
+        },
         "loc_agent": {
             "name": "LocAgent",
             "cli_name": "locagent",
@@ -72,6 +88,170 @@ def tool_defs() -> dict[str, dict[str, object]]:
                 "definitions and references in the repository."
             ),
         }
+    }
+
+
+def docker_image(instance_id: str) -> str:
+    image_id = instance_id.replace("__", "_1776_")
+    return f"docker.io/swebench/sweb.eval.x86_64.{image_id}:latest"
+
+
+def load_problem_statement(instance_id: str) -> str:
+    dataset_path = BENCH_HOME / "datasets" / "benchmarks" / "swebench_verified" / "full" / "test.jsonl"
+    if not dataset_path.exists():
+        return ""
+    with dataset_path.open() as handle:
+        for line in handle:
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if row.get("instance_id") == instance_id:
+                return str(row.get("problem_statement") or "")
+    return ""
+
+
+def copy_testbed_from_image(instance_id: str, repo_dir: Path, log_path: Path) -> None:
+    image = docker_image(instance_id)
+    repo_dir.mkdir(parents=True, exist_ok=True)
+    create = subprocess.run(
+        ["docker", "create", "--platform", "linux/amd64", image, "sleep", "1d"],
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    log_chunks = [
+        f"$ docker create --platform linux/amd64 {image} sleep 1d",
+        create.stdout,
+        create.stderr,
+    ]
+    container_id = next((line.strip() for line in reversed(create.stdout.splitlines()) if line.strip()), "")
+    if create.returncode != 0 or not container_id:
+        log_path.write_text("\n".join(log_chunks))
+        raise SystemExit(f"failed to create Docker container from {image}")
+    try:
+        copy = subprocess.run(
+            ["docker", "cp", f"{container_id}:/testbed/.", str(repo_dir)],
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        log_chunks.extend([f"$ docker cp {container_id}:/testbed/. {repo_dir}", copy.stdout, copy.stderr])
+        if copy.returncode != 0:
+            raise SystemExit(f"failed to copy /testbed from {image}")
+    finally:
+        cleanup = subprocess.run(
+            ["docker", "rm", "-f", container_id],
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        log_chunks.extend([f"$ docker rm -f {container_id}", cleanup.stdout, cleanup.stderr])
+        log_path.write_text("\n".join(log_chunks))
+
+
+def write_aider_repomap_shim(bin_dir: Path) -> None:
+    bin_dir.mkdir(parents=True, exist_ok=True)
+    path = bin_dir / "repomap"
+    path.write_text(
+        """#!/usr/bin/env bash
+set -euo pipefail
+tool_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export AIDER_REPOMAP_DIR="${AIDER_REPOMAP_DIR:-$tool_root/aider_repomap}"
+exec python "$tool_root/aider_repomap/repomap_cli.py" "$@"
+"""
+    )
+    path.chmod(0o755)
+
+
+def materialize_aider_repomap(
+    args: argparse.Namespace,
+    definition: dict[str, object],
+    runtime_dir: Path,
+    output_dir: Path,
+) -> dict[str, object]:
+    host_bin = Path(str(definition["host_bin"]))
+    source_cli = Path(str(definition["source_cli"]))
+    generator = Path(str(definition["generator"]))
+    source_path = Path(str(definition["source_path"]))
+    for label, path in (
+        ("host cli", host_bin),
+        ("runtime cli", source_cli),
+        ("map generator", generator),
+        ("Aider source", source_path),
+    ):
+        if not path.exists():
+            raise SystemExit(f"missing Aider RepoMap {label}: {path}")
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    problem_path = output_dir / "problem_statement.txt"
+    problem_path.write_text(load_problem_statement(args.instance_id))
+
+    with tempfile.TemporaryDirectory(prefix=f"aider_repomap_{slug(args.instance_id)}_", dir=output_dir) as tmp:
+        repo_dir = Path(tmp) / "repo"
+        copy_testbed_from_image(args.instance_id, repo_dir, output_dir / "docker_copy.log")
+        run = subprocess.run(
+            [
+                sys.executable,
+                str(generator),
+                "--repo",
+                str(repo_dir),
+                "--output-dir",
+                str(output_dir),
+                "--aider-source",
+                str(source_path),
+                "--instance-id",
+                args.instance_id,
+                "--problem-statement-path",
+                str(problem_path),
+                "--map-tokens",
+                str(definition.get("map_tokens", 2048)),
+            ],
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+        )
+        (output_dir / "generator_stdout.log").write_text(run.stdout)
+        if run.returncode != 0:
+            raise SystemExit(
+                f"Aider RepoMap generation failed for {args.instance_id}; "
+                f"see {output_dir / 'generator_stdout.log'}"
+            )
+
+    map_path = output_dir / "map.md"
+    meta_path = output_dir / "map_meta.json"
+    if not map_path.exists() or not meta_path.exists():
+        raise SystemExit(f"Aider RepoMap generation did not produce map.md/map_meta.json in {output_dir}")
+
+    runtime_tool_dir = runtime_dir / str(definition["subdir"])
+    runtime_tool_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(source_cli, runtime_tool_dir / "repomap_cli.py")
+    shutil.copyfile(map_path, runtime_tool_dir / "map.md")
+    shutil.copyfile(meta_path, runtime_tool_dir / "map_meta.json")
+    write_aider_repomap_shim(runtime_dir / "bin")
+
+    meta = json.loads(meta_path.read_text())
+    return {
+        "id": "aider_repomap",
+        "name": definition["name"],
+        "cli_name": definition["cli_name"],
+        "status": "ready",
+        "runtime_dir": str(runtime_tool_dir),
+        "host_output_dir": str(output_dir),
+        "map_path": str(map_path),
+        "map_meta": str(meta_path),
+        "map_tokens": meta.get("map_tokens"),
+        "map_chars": meta.get("map_chars"),
+        "source_file_count": meta.get("source_file_count"),
+        "duration_seconds": meta.get("duration_seconds"),
+        "aider_source": meta.get("aider_source"),
+        "aider_commit": meta.get("aider_commit"),
+        "instruction": definition["instruction"],
+        "commands": [
+            "repomap show",
+            "repomap show --full",
+            "repomap search <term>",
+            "repomap search <term> --format json",
+        ],
     }
 
 
@@ -292,7 +472,9 @@ def write_config(path: Path, runtime_dir: Path, tools: list[dict[str, object]]) 
         "BENCH_TOOLS_DIR": "/bench_tools",
     }
     for tool in tools:
-        if tool["id"] == "loc_agent":
+        if tool["id"] == "aider_repomap":
+            env["AIDER_REPOMAP_DIR"] = "/bench_tools/aider_repomap"
+        elif tool["id"] == "loc_agent":
             env["LOCAGENT_HINT_JSON"] = "/bench_tools/loc_agent/result.json"
             env["LOCAGENT_HINT_MD"] = "/bench_tools/loc_agent/hint.md"
         elif tool["id"] == "repo_graph":
@@ -343,7 +525,9 @@ def main() -> None:
     for tool_id in requested:
         definition = definitions[tool_id]
         host_output_dir = output_root / tool_id / args.instance_id
-        if tool_id == "loc_agent":
+        if tool_id == "aider_repomap":
+            tools.append(materialize_aider_repomap(args, definition, runtime_dir, host_output_dir))
+        elif tool_id == "loc_agent":
             info = run_loc_agent(args, definition, host_output_dir)
             runtime_tool_dir = runtime_dir / str(definition["subdir"])
             runtime_tool_dir.mkdir(parents=True, exist_ok=True)

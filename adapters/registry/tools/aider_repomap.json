@@ -1,0 +1,22 @@
+{
+  "id": "aider_repomap",
+  "name": "Aider RepoMap",
+  "kind": "third_party_cli_tool",
+  "upstream": "https://github.com/Aider-AI/aider.git",
+  "source_path": "tools/aider_repomap/source",
+  "source_commit": "5dc9490",
+  "adapters_path": "adapters/tools/aider_repomap",
+  "cli_name": "repomap",
+  "host_entrypoint": "adapters/tools/aider_repomap/bin/repomap",
+  "supported_benchmarks": ["swebench_verified"],
+  "supported_languages": ["python"],
+  "modes": ["available_cli"],
+  "runtime_commands": [
+    "repomap show",
+    "repomap show --full",
+    "repomap search <term>",
+    "repomap search <term> --format json"
+  ],
+  "description": "Precomputed Aider RepoMap exposed as a read-only CLI inside mini-SWE-agent containers.",
+  "agent_instructions": "adapters/tools/aider_repomap/agent_instructions.md"
+}

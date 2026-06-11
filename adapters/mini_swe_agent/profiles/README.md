@@ -19,7 +19,8 @@ Versioned experiment defaults for `benchctl run`. Secrets (API keys) stay in `co
 ```bash
 export BENCH_HOME=/data1/tools-bench
 cd "$BENCH_HOME"
-conda activate repomem
+export BENCH_CONDA_ENV=miniswe
+conda activate "$BENCH_CONDA_ENV"
 source adapters/mini_swe_agent/config/secrets.env
 
 python adapters/mini_swe_agent/bin/benchctl.py run \
@@ -49,5 +50,15 @@ python adapters/mini_swe_agent/bin/benchctl.py run \
 ```
 
 Or via `run-mini.sh`: `WORKERS=4 TOOLS=repo_graph ./adapters/mini_swe_agent/bin/run-mini.sh tools first_50 MODEL`
+
+Aider RepoMap smoke:
+
+```bash
+python adapters/mini_swe_agent/bin/benchctl.py run \
+  --profile swebench_verified_tools \
+  --toolset aider_repomap_available_cli \
+  --id-list smoke_2 \
+  --workers 1
+```
 
 Each run writes `experiments/<bench>/<agent>/<model_slug>/<run_id>/experiment.json`.

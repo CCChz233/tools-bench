@@ -11,7 +11,7 @@ export BENCH_HOME=/data1/tools-bench
 | | SWE-bench Verified (Python) | Multi-SWE mini (multi-lang) |
 |---|---------------------------|----------------------------|
 | **mini-swe-agent only** | ✅ | ✅ |
-| **RepoGraph / LocAgent** | ✅ | ❌ **not supported** |
+| **Aider RepoMap / RepoGraph / LocAgent** | ✅ | ❌ **not supported** |
 
 See [docs/paper_baseline_comparison.md](../docs/paper_baseline_comparison.md#语言与-benchmark-支持必读) for the full matrix.
 
@@ -19,7 +19,7 @@ See [docs/paper_baseline_comparison.md](../docs/paper_baseline_comparison.md#语
 
 | `tool_id` | Languages (here) | Benchmarks | Upstream | Pin | Adapter | `available_cli` |
 |-----------|------------------|------------|----------|-----|---------|-----------------|
-| `aider_repomap` | Python first (planned) | Verified (planned) | [Aider-AI/aider](https://github.com/Aider-AI/aider) | `5dc9490` | — | ❌ |
+| `aider_repomap` | **Python only** | **Verified only** | [Aider-AI/aider](https://github.com/Aider-AI/aider) | `5dc9490` | ✅ | ✅ |
 | `repo_graph` | **Python only** | **Verified only** | [ozyyshr/RepoGraph](https://github.com/ozyyshr/RepoGraph) | `6c3977d` | ✅ | ✅ |
 | `loc_agent` | **Python only** | **Verified only** | [gersteinlab/LocAgent](https://github.com/gersteinlab/LocAgent) | `ef17054` | ✅ | ✅ |
 | `serena` | Multi (TBD) | TBD | [oraios/serena](https://github.com/oraios/serena) | `1d020b9` | — | ❌ |

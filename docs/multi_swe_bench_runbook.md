@@ -10,7 +10,8 @@ This guide covers `ByteDance-Seed/Multi-SWE-bench_mini`.
 ```bash
 export BENCH_HOME=/data1/tools-bench
 cd "$BENCH_HOME"
-conda activate repomem
+export BENCH_CONDA_ENV=miniswe
+conda activate "$BENCH_CONDA_ENV"
 ```
 
 ## Agent runs (baseline only)

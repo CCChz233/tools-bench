@@ -30,4 +30,5 @@ Profiles (run defaults) live in `../profiles/`.
 
 ## Native CLI (no adapter)
 
-For direct mini-SWE-agent usage, use `mini-extra swebench` instead of these scripts. See [../../../docs/native_mini_swe_agent.md](../../../docs/native_mini_swe_agent.md).
+For direct mini-SWE-agent debugging, use `mini-extra swebench` instead of these scripts.
+Tracked experiments should use `benchctl.py run`.

@@ -20,29 +20,15 @@ Set the workspace root once per shell:
 ```bash
 export BENCH_HOME=/data1/tools-bench   # this server; see docs/README.md for other machines
 cd "$BENCH_HOME"
-conda activate repomem
+export BENCH_CONDA_ENV=miniswe
+conda activate "$BENCH_CONDA_ENV"
 source adapters/mini_swe_agent/config/secrets.env
 ```
 
-### Option A: Native mini-SWE-agent (direct CLI)
+### Platform runner (`benchctl`)
 
-Use this for quick smoke tests and debugging. Output goes to any directory you choose with `-o`.
-
-```bash
-mini-extra swebench \
-  --subset "$BENCH_HOME/datasets/benchmarks/swebench_verified/full" \
-  --split test \
-  --slice 0:10 \
-  -o /data1/experiments/my_run \
-  -m openai/DeepSeek-V4-Flash \
-  -w 1
-```
-
-See [docs/native_mini_swe_agent.md](docs/native_mini_swe_agent.md).
-
-### Option B: Platform runner (`benchctl`)
-
-Use this for tracked experiments with registry metadata, profiles, and normalized eval outputs.
+Use this for tracked experiments with registry metadata, toolsets, profiles, and
+normalized eval outputs.
 
 ```bash
 python adapters/mini_swe_agent/bin/benchctl.py run \
@@ -58,7 +44,9 @@ Shortcut wrapper:
 ./adapters/mini_swe_agent/bin/run-mini.sh baseline first_10 openai/DeepSeek-V4-Flash
 ```
 
-See [docs/swebench_runbook.md](docs/swebench_runbook.md).
+For a fresh server from GitHub, start with
+[docs/github_server_runbook.md](docs/github_server_runbook.md). For local
+SWE-bench commands, see [docs/swebench_runbook.md](docs/swebench_runbook.md).
 
 ## Current Components
 
@@ -71,7 +59,7 @@ See [docs/swebench_runbook.md](docs/swebench_runbook.md).
 
 | Tool | Languages (today) | Benchmarks | Adapter |
 |------|-----------------|------------|---------|
-| `aider_repomap` | Python (planned) | Verified (planned) | upstream only |
+| `aider_repomap` | **Python only** | **Verified only** | ✅ |
 | `repo_graph` | **Python only** | **Verified only** | ✅ |
 | `loc_agent` | **Python only** | **Verified only** | ✅ |
 | `serena` | multi (TBD) | TBD | upstream only |
@@ -90,13 +78,12 @@ See [docs/swebench_runbook.md](docs/swebench_runbook.md).
 | Doc | Purpose |
 |-----|---------|
 | [docs/README.md](docs/README.md) | Doc index and `$BENCH_HOME` setup |
-| [docs/file_layout.md](docs/file_layout.md) | Directory layout and important paths |
-| [docs/project_platform.md](docs/project_platform.md) | Platform model: agent × benchmark × model |
-| [docs/native_mini_swe_agent.md](docs/native_mini_swe_agent.md) | Native `mini-extra swebench` usage |
+| [docs/github_server_runbook.md](docs/github_server_runbook.md) | GitHub clone to server: setup, Aider install, smoke commands |
 | [docs/swebench_runbook.md](docs/swebench_runbook.md) | SWE-bench Verified via `benchctl` |
 | [docs/multi_swe_bench_runbook.md](docs/multi_swe_bench_runbook.md) | Multi-SWE mini prep and eval |
-| [docs/server_migration.md](docs/server_migration.md) | Move assets to a remote server |
-| [docs/offline_server_runbook.md](docs/offline_server_runbook.md) | Fully offline server workflow |
+| [docs/tool_cli_development_plan.md](docs/tool_cli_development_plan.md) | Current A0-A4 tool integration status |
+| [docs/paper_baseline_comparison.md](docs/paper_baseline_comparison.md) | Paper-facing experiment matrix |
+| [docs/platform_reference.md](docs/platform_reference.md) | Directory layout, registry, output structure |
 
 ## Tool Entrypoints
 
@@ -115,6 +102,12 @@ RepoGraph (via mini-SWE-agent tools profile):
 
 ```bash
 TOOLS=repo_graph ./adapters/mini_swe_agent/bin/run-mini.sh tools first_10 openai/DeepSeek-V4-Flash
+```
+
+Aider RepoMap (via mini-SWE-agent tools profile):
+
+```bash
+TOOLS=aider_repomap ./adapters/mini_swe_agent/bin/run-mini.sh tools smoke_2 openai/DeepSeek-V4-Flash
 ```
 
 Multi-SWE mini offline preparation:

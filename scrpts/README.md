@@ -94,7 +94,7 @@ export HF_DATASETS_CACHE=/data1/tools-bench/datasets/benchmarks/cache/hf/dataset
 /data1/tools-bench/evals/swebench_verified/mini_swe_agent/openai_DeepSeek-V4-Flash/<RUN_ID>/
 ```
 
-目录结构与 `RUN_ID` 命名见 [docs/experiment_output_layout.md](../docs/experiment_output_layout.md)。跑完后 run 目录会有 `README.md` + `experiment.json` + `preds.json`。
+目录结构与 `RUN_ID` 命名见 [platform_reference.md](../docs/platform_reference.md)。跑完后 run 目录会有 `experiment.json` + `preds.json`。
 
 **跑数名单（slice）**：见 [datasets/benchmarks/swebench_verified/slices/README.md](../datasets/benchmarks/swebench_verified/slices/README.md)。默认 **`verified_mini`**（50 条 django+sphinx，与本地 Docker 一致）。
 
@@ -124,7 +124,7 @@ RUN_ID=my_rerun_v2 SLICE=verified_mini ./scrpts/run_verified_deepseek_v4_flash_r
 
 输出：`/data1/experiments/multi_swe_mini/mini_swe_agent/deepseek_v4_{flash,pro}/local_docker_c_go/`
 
-**不支持** RepoGraph / LocAgent（见 [experiment_purpose.md](../docs/experiment_purpose.md)）。
+**不支持** RepoGraph / LocAgent / Aider RepoMap（见 [paper_baseline_comparison.md](../docs/paper_baseline_comparison.md)）。
 
 ---
 
@@ -202,6 +202,6 @@ RUN_ID=verified_mini_50_repograph_v2 ./scrpts/eval_verified_deepseek_v4_flash_re
 
 ## 9. 相关文档
 
-- 实验目的与消融编号：[experiment_purpose.md](../docs/experiment_purpose.md)
-- Baseline 优先级与待办：[paper_baseline_comparison.md](../docs/paper_baseline_comparison.md)
+- 实验目的、消融编号与 baseline 优先级：[paper_baseline_comparison.md](../docs/paper_baseline_comparison.md)
+- 平台目录与输出结构：[platform_reference.md](../docs/platform_reference.md)
 - `benchctl` / profile 细节：`adapters/mini_swe_agent/profiles/README.md`

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+BENCH_HOME="${BENCH_HOME:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)}"
+exec python "$BENCH_HOME/adapters/tools/aider_repomap/cli/repomap_cli.py" "$@"

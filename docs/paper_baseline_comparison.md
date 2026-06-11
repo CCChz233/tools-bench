@@ -24,7 +24,7 @@
 | **mini-swe-agent**（无 tool） | 语言无关 | ✅ 任意 Docker 镜像 | Verified、Multi-SWE | 靠 bash 改代码，不依赖 AST |
 | **RepoGraph**（adapter） | Python / SWE-bench | **仅 Python** | **仅 Verified** | 容器内 `*.py` AST 扫描；`REPOGRAPH_REPO=/testbed` |
 | **LocAgent**（adapter） | 论文偏 Python 图 | **仅 Python** | **仅 Verified** | 索引与 pipeline 按 Verified 实例准备 |
-| **Aider RepoMap**（待接入） | 多语言 tree-sitter | 规划 **Verified / Python 优先** | Verified（规划） | 接入前不在 Multi-SWE 使用 |
+| **Aider RepoMap**（adapter） | 多语言 tree-sitter | **Python / Verified 优先** | Verified | 已接入 `available_cli`；不在 Multi-SWE 使用 |
 | **Serena**（待接入） | 多语言 LSP | 待验证 | Verified 优先，Multi-SWE 待定 | MCP → CLI shim 未做 |
 | **Codebase-Memory MCP**（待接入） | 100+ 语言 | 待验证 | 扩展实验 | 稳定后再考虑 Multi-SWE |
 | **GitNexus**（待接入） | 多语言 | 待验证 | 扩展实验 | 工程对照，非主表 |
@@ -56,7 +56,7 @@
 
 | 优先级 | 工具 / 方法 | 语言（本仓库） | 风险判断 | 为什么选它 | 公开资源 | `tools-bench` 状态 |
 |--------|-------------|----------------|----------|------------|----------|-------------------|
-| **必做** | **Aider RepoMap** | **Python**（Verified） | 低 | 成熟、轻量、无需复杂服务；适合做 **static repo map** 基线 | [Aider RepoMap 文档](https://aider.chat/docs/repomap.html) · [aider](https://github.com/Aider-AI/aider) | **上游已克隆** @ `5dc9490` · adapter 待做 |
+| **必做** | **Aider RepoMap** | **Python**（Verified） | 低 | 成熟、轻量、无需复杂服务；适合做 **static repo map** 基线 | [Aider RepoMap 文档](https://aider.chat/docs/repomap.html) · [aider](https://github.com/Aider-AI/aider) | **已接入** `available_cli` · materializer smoke 通过 · @ `5dc9490` |
 | **必做** | **RepoGraph** | **Python only** | 低～中 | ICLR 2025；与「仓库图增强 agent」最直接对齐 | [GitHub](https://github.com/ozyyshr/RepoGraph) · [HF 图缓存](https://huggingface.co/datasets/MrZilinXiao/RepoGraph) | **已接入** `available_cli` · 仅 Verified · @ `6c3977d` |
 | **必做** | **LocAgent** | **Python only** | 低～中 | ACL 2025 long；function 级定位 baseline | [gersteinlab/LocAgent](https://github.com/gersteinlab/LocAgent) | **已接入** `available_cli` · 仅 Verified · @ `ef17054` |
 | **强烈建议** | **Serena** | 多语言（待接） | 低（工程） | IDE-like symbol MCP 对照 | [GitHub](https://github.com/oraios/serena) · [文档](https://oraios.github.io/serena/) | **上游已克隆** @ `1d020b9` · shim 待做 |
@@ -115,7 +115,7 @@ tools/gitnexus/source/            → abhigyanpatwari/GitNexus
 | 编号 | 配置 | 说明 | 脚本 / 入口 |
 |------|------|------|-------------|
 | **A0** | mini-swe-agent only | 纯 agent 基线 | `scrpts/run_verified_deepseek_v4_{flash,pro}.sh` |
-| **A1** | + **Aider RepoMap** | static repo map 摘要 | 待接入 · 规划 `TOOLS=aider_repomap` |
+| **A1** | + **Aider RepoMap** | static repo map 摘要 | `TOOLS=aider_repomap` / `aider_repomap_available_cli` |
 | **A2** | + **RepoGraph** | `repograph search` / `search_repo` | `scrpts/run_verified_deepseek_v4_{flash,pro}_repograph.sh` |
 | **A3** | + **LocAgent** | `locagent locate` | `run-mini.sh tools` + `TOOLS=loc_agent`（待补对称 `scrpts/`） |
 | **A4** | + **RepoGraph + LocAgent** | 顶会双工具组合 | `TOOLS=loc_agent,repo_graph` |
@@ -164,7 +164,7 @@ tools/gitnexus/source/            → abhigyanpatwari/GitNexus
 
 **必做**
 
-- [ ] 接入 **Aider RepoMap** → `adapters/tools/aider_repomap/` + registry + `available_cli`
+- [x] 接入 **Aider RepoMap** → `adapters/tools/aider_repomap/` + registry + `available_cli`
 - [ ] 重新 smoke **RepoGraph / LocAgent** adapter（上游 2026-06-10 重新 clone 后）
 - [x] **A2 +RepoGraph** 对称 `scrpts/`（`run/eval_verified_*_repograph.sh`）
 - [ ] 为 **A0 / A3 / A4** 补与 `scrpts/` 风格对称的 Verified 脚本（A0 已有 baseline `scrpts`）
@@ -215,7 +215,7 @@ Aider RepoMap 更适合报：**首步是否已覆盖 gold file**、map token 体
 | Run ID | 配置 | 模型 | 子集 | Agent 完成 | Eval 完成 | pass@1 | 备注 |
 |--------|------|------|------|------------|-----------|--------|------|
 | | A0 baseline | | | [ ] | [ ] | | |
-| | A1 +Aider RepoMap | | | [ ] | [ ] | | 待接入 |
+| | A1 +Aider RepoMap | | | [ ] | [ ] | | adapter/materializer smoke 通过；full smoke 等模型 API |
 | | A2 +RepoGraph | | | [ ] | [ ] | | |
 | | A3 +LocAgent | | | [ ] | [ ] | | |
 | | A4 +RepoGraph+LocAgent | | | [ ] | [ ] | | |
@@ -225,4 +225,4 @@ Aider RepoMap 更适合报：**首步是否已覆盖 gold file**、map token 体
 
 ---
 
-*最后更新：2026-06-10（上游六仓已克隆；补充语言 / Benchmark 支持说明）*
+*最后更新：2026-06-11（Aider RepoMap adapter 已接入；服务器 smoke 文档已合并）*

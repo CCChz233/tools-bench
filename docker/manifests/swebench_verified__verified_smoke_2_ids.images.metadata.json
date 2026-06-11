@@ -1,0 +1,8 @@
+{
+  "benchmark": "swebench_verified",
+  "dataset": "datasets/benchmarks/swebench_verified/full/test.jsonl",
+  "id_list": "datasets/benchmarks/swebench_verified/ids/verified_smoke_2_ids.txt",
+  "image_list": "docker/manifests/swebench_verified__verified_smoke_2_ids.images.txt",
+  "image_count": 2,
+  "generated_at": "2026-06-11T08:06:49.795289+00:00"
+}

@@ -23,6 +23,7 @@
   },
   "id_lists": {
     "all": "datasets/benchmarks/swebench_verified/ids/verified_test_ids.txt",
+    "smoke_2": "datasets/benchmarks/swebench_verified/ids/verified_smoke_2_ids.txt",
     "first_10": "datasets/benchmarks/swebench_verified/ids/verified_test_10_ids.txt",
     "first_50": "datasets/benchmarks/swebench_verified/ids/verified_test_50_ids.txt",
     "mini_50": "datasets/benchmarks/swebench_verified/ids/verified_mini_50_ids.txt",

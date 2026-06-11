@@ -15,7 +15,7 @@ Preferred:
 
 Legacy shortcuts:
   run-mini.sh baseline  <id_list_or_path> [model]
-  run-mini.sh tools     <id_list_or_path> [model]     #   TOOLS=loc_agent|repo_graph|loc_agent,repo_graph
+  run-mini.sh tools     <id_list_or_path> [model]     #   TOOLS=aider_repomap|loc_agent|repo_graph|loc_agent,repo_graph
   run-mini.sh tools     ...   # WORKERS=N (default 1) for parallel instances
   run-mini.sh parallel  <id_list_or_path> [workers] [model]
   run-mini.sh full      [workers] [model]
@@ -29,11 +29,12 @@ EOF
 
 toolset_from_tools() {
   case "${TOOLS:-loc_agent}" in
+    aider_repomap) echo "aider_repomap_available_cli" ;;
     loc_agent) echo "loc_agent_available_cli" ;;
     repo_graph) echo "repo_graph_available_cli" ;;
     loc_agent,repo_graph|repo_graph,loc_agent) echo "loc_agent_repo_graph_available_cli" ;;
     *)
-      echo "unsupported TOOLS=${TOOLS}; use loc_agent, repo_graph, or loc_agent,repo_graph" >&2
+      echo "unsupported TOOLS=${TOOLS}; use aider_repomap, loc_agent, repo_graph, or loc_agent,repo_graph" >&2
       return 1
       ;;
   esac

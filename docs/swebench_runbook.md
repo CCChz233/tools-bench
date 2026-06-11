@@ -1,13 +1,14 @@
 # SWE-bench Verified Runbook
 
-Platform guide for SWE-bench Verified via `benchctl`. For direct `mini-extra swebench` usage, see [native_mini_swe_agent.md](native_mini_swe_agent.md).
+Platform guide for SWE-bench Verified via `benchctl`.
 
 ## Environment
 
 ```bash
 export BENCH_HOME=/data1/tools-bench
 cd "$BENCH_HOME"
-conda activate repomem
+export BENCH_CONDA_ENV=miniswe
+conda activate "$BENCH_CONDA_ENV"
 
 export HF_HOME="$BENCH_HOME/datasets/benchmarks/cache/hf"
 export HF_DATASETS_CACHE="$HF_HOME/datasets"
@@ -66,19 +67,41 @@ python adapters/mini_swe_agent/bin/benchctl.py run \
   --model openai/DeepSeek-V4-Flash
 ```
 
-With LocAgent or RepoGraph (**Python / Verified only** — not for Multi-SWE):
+With Aider RepoMap, LocAgent, or RepoGraph (**Python / Verified only** — not for Multi-SWE):
 
 ```bash
+python adapters/mini_swe_agent/bin/benchctl.py run \
+  --profile swebench_verified_tools \
+  --toolset aider_repomap_available_cli \
+  --id-list smoke_2 \
+  --model openai/DeepSeek-V4-Flash
+
 python adapters/mini_swe_agent/bin/benchctl.py run \
   --profile swebench_verified_tools \
   --toolset loc_agent_available_cli \
   --id-list first_10 \
   --model openai/DeepSeek-V4-Flash
 
+TOOLS=aider_repomap ./adapters/mini_swe_agent/bin/run-mini.sh tools smoke_2 openai/DeepSeek-V4-Flash
 TOOLS=repo_graph ./adapters/mini_swe_agent/bin/run-mini.sh tools first_10 openai/DeepSeek-V4-Flash
 ```
 
 Language / benchmark matrix: [paper_baseline_comparison.md](paper_baseline_comparison.md#语言与-benchmark-支持必读).
+
+## Native Debug
+
+Use direct `mini-extra` only for quick debugging without registry/toolset
+metadata:
+
+```bash
+mini-extra swebench \
+  --subset "$BENCH_HOME/datasets/benchmarks/swebench_verified/full" \
+  --split test \
+  --slice 0:2 \
+  -o /data1/experiments/native_debug \
+  -m openai/DeepSeek-V4-Flash \
+  -w 1
+```
 
 ## Analyze Run
 
@@ -131,4 +154,4 @@ Load on the target machine:
 gzip -dc /data1/docker/swebench_verified__verified_test_50_ids.docker-save.tar.gz | docker load
 ```
 
-See [server_migration.md](server_migration.md) and [offline_server_runbook.md](offline_server_runbook.md) for full workflows.
+For a fresh GitHub clone on a server, use [github_server_runbook.md](github_server_runbook.md).

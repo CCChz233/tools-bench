@@ -1,8 +1,7 @@
 # mini-SWE-agent Adapter
 
 Platform adapter for running mini-SWE-agent on SWE-bench Verified and Multi-SWE mini.
-
-For direct `mini-extra swebench` usage without this wrapper, see [../../docs/native_mini_swe_agent.md](../../docs/native_mini_swe_agent.md).
+Prefer `benchctl` for tracked experiments; direct `mini-extra swebench` is only for debugging.
 
 ## Layout
 
@@ -20,7 +19,8 @@ config/        secrets.env (API keys only)
 ```bash
 export BENCH_HOME=/data1/tools-bench
 cd "$BENCH_HOME"
-conda activate repomem
+export BENCH_CONDA_ENV=miniswe
+conda activate "$BENCH_CONDA_ENV"
 source adapters/mini_swe_agent/config/secrets.env
 ```
 

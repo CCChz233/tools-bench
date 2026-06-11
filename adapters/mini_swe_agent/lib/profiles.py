@@ -196,7 +196,7 @@ def build_experiment_spec(
         "locagent_refresh": bool(
             locagent_refresh if locagent_refresh is not None else profile.get("locagent_refresh", False)
         ),
-        "conda_env": profile.get("conda_env", os.environ.get("BENCH_CONDA_ENV", "repomem")),
+        "conda_env": os.environ.get("BENCH_CONDA_ENV", profile.get("conda_env", "repomem")),
         "run_dir": str(run_dir),
         "eval_dir": str(eval_dir),
         "created_at": datetime.now().isoformat(timespec="seconds"),

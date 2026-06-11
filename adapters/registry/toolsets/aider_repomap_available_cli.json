@@ -1,0 +1,8 @@
+{
+  "id": "aider_repomap_available_cli",
+  "mode": "available_cli",
+  "tools": ["aider_repomap"],
+  "runner_agent": "mini_swe_agent",
+  "supported_benchmarks": ["swebench_verified"],
+  "description": "Expose a precomputed Aider RepoMap as an optional read-only CLI inside the mini-SWE-agent runtime container."
+}

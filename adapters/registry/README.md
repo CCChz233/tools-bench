@@ -16,6 +16,7 @@ This directory makes the project usable as a multi-agent, multi-benchmark experi
 
 Registry JSON (adapter metadata):
 
+- `tools/aider_repomap.json`
 - `tools/loc_agent.json`
 - `tools/repo_graph.json`
 
@@ -30,11 +31,15 @@ Upstream clones (see `$BENCH_HOME/tools/README.md`):
 
 ## Toolsets
 
+- `toolsets/aider_repomap_available_cli.json`
 - `toolsets/loc_agent_available_cli.json`
 - `toolsets/repo_graph_available_cli.json`
 - `toolsets/loc_agent_repo_graph_available_cli.json`
 
 The current mini-SWE tool integration mode is `available_cli`: the runtime container receives optional CLI commands on `PATH`, and the problem statement only tells the model that those commands are available.
+
+For a fresh server run after cloning from GitHub, start with
+[`docs/github_server_runbook.md`](../../docs/github_server_runbook.md).
 
 ## Experiment Specs
 
